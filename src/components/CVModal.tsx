@@ -12,7 +12,8 @@ import {
   Layers,
   Award,
   Sparkles,
-  Phone
+  Phone,
+  Globe
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/Icons";
 import { experiencesData, certificationsData } from "@/data/experience";
@@ -95,15 +96,36 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               <span className="flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-slate-500" /> Sidoarjo, Jawa Timur, Indonesia
               </span>
-              <span className="flex items-center gap-1">
+              <a
+                href="mailto:fatihmirza50@gmail.com"
+                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+              >
                 <Mail className="w-3.5 h-3.5 text-slate-500" /> fatihmirza50@gmail.com
-              </span>
-              <span className="flex items-center gap-1">
+              </a>
+              <a
+                href="https://wa.me/6282332451097"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:text-emerald-400 transition-colors underline decoration-slate-600 underline-offset-2"
+              >
                 <Phone className="w-3.5 h-3.5 text-slate-500" /> 0823-3245-1097 (WhatsApp)
-              </span>
-              <span className="flex items-center gap-1">
+              </a>
+              <a
+                href="https://www.linkedin.com/in/muhammadmirzafatih/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+              >
                 <LinkedInIcon className="w-3.5 h-3.5 text-slate-500" /> linkedin.com/in/muhammadmirzafatih
-              </span>
+              </a>
+              <a
+                href="https://portofolio-muhammad.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+              >
+                <Globe className="w-3.5 h-3.5 text-slate-500" /> portofolio-muhammad.vercel.app
+              </a>
             </div>
           </div>
 
