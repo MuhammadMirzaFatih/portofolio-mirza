@@ -9,7 +9,7 @@ import {
   ChevronDown,
   GraduationCap
 } from "lucide-react";
-import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
+import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon, FigmaIcon } from "@/components/Icons";
 import { Reveal } from "@/components/MotionPrimitives";
 
 interface HeroProps {
@@ -109,9 +109,9 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />
               <span>Finalis Gayatama 5 (Okt 2026)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span>Terbuka untuk Magang UI/UX</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
+              <FigmaIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Figma &amp; Prototyping</span>
             </div>
           </div>
         </Reveal>
