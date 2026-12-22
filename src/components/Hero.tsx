@@ -71,7 +71,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight mb-4">
             Halo, saya{" "}
             <span className="relative inline-block">
-              <span className="text-white">Mirza</span>
+              <span className="text-white">Muhammad</span>
               <span className="text-cyan-400">.</span>
               <span className="hidden sm:inline-block absolute -top-1 -right-3 w-2 h-2 border border-cyan-400 bg-navy-950" />
               <span className="hidden sm:inline-block absolute -bottom-1 -left-3 w-2 h-2 border border-cyan-400 bg-navy-950" />
