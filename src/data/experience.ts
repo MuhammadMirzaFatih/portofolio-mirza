@@ -98,13 +98,13 @@ export const experiencesData: ExperienceItem[] = [
     id: "unesa-ta-iss",
     role: "Teaching Assistant Information Systems Security",
     company: "Universitas Negeri Surabaya (UNESA)",
-    type: "Posisi Kontrak",
+    type: "Asisten Dosen",
     period: "Februari 2026 – Mei 2026",
     location: "Surabaya, Jawa Timur",
     description:
       "Mendampingi pelaksanaan perkuliahan mata kuliah Information Systems Security pada program studi Sistem Informasi.",
     highlights: [
-      "Membantu dosen dalam 16 sesi perkuliahan untuk 35 mahasiswa (posisi kontrak)."
+      "Membantu dosen dalam 16 sesi perkuliahan untuk 35 mahasiswa."
     ],
     metrics: [
       { value: 16, label: "Sesi Perkuliahan" },

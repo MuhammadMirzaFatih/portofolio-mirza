@@ -41,7 +41,7 @@ export const projectsData: ProjectItem[] = [
     tools: ["Figma", "Canva"],
     accentColor: "cyan",
     summary:
-      "Ekosistem tiga peran (Mahasiswa, Mitra UMKM, Mentor Ahli) berbasis TimeCoin untuk micro-volunteering dan barter keahlian, dengan alur dari pengambilan tugas hingga portofolio terbentuk otomatis. Saya merancang tampilan peran Mahasiswa (Student) di Figma; proyek tim dengan poster oleh Owen Cita Karmanto, tanpa wawancara pengguna.",
+      "Ekosistem tiga peran (Mahasiswa, Mitra UMKM, Mentor Ahli) berbasis TimeCoin untuk micro-volunteering dan barter keahlian, dengan alur dari pengambilan tugas hingga portofolio terbentuk otomatis. Pada proyek tim ini, saya berfokus merancang tampilan antarmuka peran Mahasiswa (Student) di Figma.",
     coverImage: "/projects/skillswap/01-onboarding-portfolio.png",
     mediaFit: "contain",
     gallery: [
@@ -52,7 +52,7 @@ export const projectsData: ProjectItem[] = [
       { src: "/projects/skillswap/05-session-workspace.png", label: "Ruang Sesi & Review" },
       { src: "/projects/skillswap/06-task-details.png", label: "Detail Pembuatan Tugas" },
       { src: "/projects/skillswap/07-payment-sent.png", label: "Transaksi TimeCoin" },
-      { src: "/projects/skillswap/08-poster-ekosistem.jpg", label: "Poster Ekosistem (Owen Cita Karmanto)" }
+      { src: "/projects/skillswap/08-poster-ekosistem.jpg", label: "Poster Ekosistem" }
     ],
     prototypeUrl:
       "https://www.figma.com/proto/2KWFxbPmWK6vQRAXCBtAqs/SKILLSWAP?node-id=248-2551&t=nCCyW0VvAtfPWZmr-1&scaling=min-zoom&content-scaling=fixed&page-id=112%3A4405&starting-point-node-id=389%3A2039&show-proto-sidebar=1",
@@ -86,14 +86,14 @@ export const projectsData: ProjectItem[] = [
   {
     id: "bolaku",
     title: "Bolaku",
-    category: "Desain UI Aplikasi Pemesanan Lapangan · Kelompok 3 SI 2024D",
+    category: "Desain UI Aplikasi Pemesanan Lapangan",
     filterGroups: ["uiux"],
     role: "UI Designer (Gaya Visual, Halaman Beranda & Profil beserta Submenu)",
     period: "April – Mei 2025",
     tools: ["Figma"],
     accentColor: "cyan",
     summary:
-      "Tugas kuliah UI/UX secara berkelompok (Kelompok 3 SI 2024D) untuk merancang aplikasi pemesanan lapangan. Saya bertanggung jawab menentukan gaya visual serta merancang halaman Beranda dan Profil beserta submenu-nya di Figma. Layar lainnya dan desain logo dikerjakan oleh anggota tim.",
+      "Tugas kuliah UI/UX secara berkelompok untuk merancang aplikasi pemesanan lapangan. Saya bertanggung jawab menentukan gaya visual serta merancang halaman Beranda dan Profil beserta submenu-nya di Figma. Layar lainnya dan desain logo dikerjakan oleh anggota tim.",
     coverImage: "/projects/bolaku/01-beranda.jpg",
     mediaFit: "contain",
     gallery: [
@@ -151,12 +151,12 @@ export const projectsData: ProjectItem[] = [
     title: "VINIX7 Academy",
     category: "Platform Mini-Course & Penilaian · Proyek Akhir Studi Independen",
     filterGroups: ["dev"],
-    role: "Frontend Specialist (Kelompok 4 — Design System, Slicing UI & Integrasi API)",
+    role: "Frontend Specialist (Design System, Slicing UI & Integrasi API)",
     period: "Agustus – Desember 2026",
     tools: ["React", "Vite", "Tailwind CSS", "Antigravity", "Vercel"],
     accentColor: "purple",
     summary:
-      "Platform mini-course dan penilaian interaktif 10 modul dengan mekanisme progressive gating (KKM 80), rotasi paket soal PG & essay, serta umpan balik skor otomatis. Saya berperan sebagai Frontend Specialist yang menyusun design system, melakukan slicing UI di React, Vite, dan Tailwind CSS v4 dibantu Antigravity, serta meninjau dan menguji alur fungsional. Sudah di-hosting di Vercel dan belum diuji ke pengguna nyata di luar tim.",
+      "Platform mini-course dan penilaian interaktif 10 modul dengan mekanisme progressive gating (KKM 80), rotasi paket soal PG & essay, serta umpan balik skor otomatis. Saya berperan sebagai Frontend Specialist yang menyusun design system, melakukan slicing UI di React, Vite, dan Tailwind CSS v4 dibantu Antigravity, serta meninjau dan menguji alur fungsional. Sudah di-hosting di Vercel.",
     coverImage: "/projects/vinix-academy/01-beranda.jpg",
     gallery: [
       { src: "/projects/vinix-academy/01-beranda.jpg", label: "Beranda Dashboard" },

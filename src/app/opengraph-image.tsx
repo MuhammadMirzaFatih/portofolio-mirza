@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top Row: STILL IN BETA + Status */}
+        {/* Top Row: Portfolio Tag + Status */}
         <div
           style={{
             display: "flex",
@@ -42,23 +42,15 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "8px 18px",
               borderRadius: "9999px",
-              backgroundColor: "rgba(245, 158, 11, 0.14)",
-              border: "1px solid rgba(245, 158, 11, 0.45)",
-              color: "#FCD34D",
+              backgroundColor: "rgba(34, 211, 238, 0.14)",
+              border: "1px solid rgba(34, 211, 238, 0.4)",
+              color: "#67E8F9",
               fontSize: "18px",
               fontWeight: 700,
-              letterSpacing: "1px",
+              letterSpacing: "0.5px",
             }}
           >
-            <div
-              style={{
-                width: "10px",
-                height: "10px",
-                borderRadius: "9999px",
-                backgroundColor: "#F59E0B",
-              }}
-            />
-            <span>STILL IN BETA.</span>
+            <span>UI/UX Design Portfolio</span>
           </div>
 
           <div
