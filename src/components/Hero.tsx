@@ -10,7 +10,7 @@ import {
   ChevronDown,
   GraduationCap
 } from "lucide-react";
-import { LinkedInIcon, GitHubIcon, InstagramIcon } from "@/components/Icons";
+import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
 interface HeroProps {
   onOpenCvModal: () => void;
@@ -19,7 +19,7 @@ interface HeroProps {
 export default function Hero({ onOpenCvModal }: HeroProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const emailAddress = "fatihmirza50@email.com";
+  const emailAddress = "fatihmirza50@gmail.com";
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -47,12 +47,10 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
     >
       {/* Figma-style decorative background canvas grid & spotlights */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* Soft radial spotlights */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[800px] h-[350px] sm:h-[450px] bg-gradient-radial from-cyan-500/15 via-purple-600/10 to-transparent blur-3xl opacity-80" />
         <div className="absolute top-10 right-5 sm:right-20 w-72 h-72 bg-purple-600/10 blur-[100px] rounded-full" />
         <div className="absolute bottom-20 left-5 sm:left-20 w-80 h-80 bg-cyan-600/10 blur-[100px] rounded-full" />
 
-        {/* Figma canvas subtle dot grid */}
         <div
           className="absolute inset-0 opacity-[0.14]"
           style={{
@@ -79,30 +77,29 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight mb-4">
           Halo, saya{" "}
           <span className="relative inline-block">
-            <span className="text-white">Mirza</span>
-            <span className="text-cyan-400">!</span>
-            {/* Figma-like selection box decoration */}
+            <span className="text-white">Muhammad</span>
+            <span className="text-cyan-400">.</span>
             <span className="hidden sm:inline-block absolute -top-1 -right-3 w-2 h-2 border border-cyan-400 bg-navy-950" />
             <span className="hidden sm:inline-block absolute -bottom-1 -left-3 w-2 h-2 border border-cyan-400 bg-navy-950" />
           </span>
         </h1>
 
-        {/* Satu baris bidang */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 text-lg sm:text-2xl md:text-3xl font-bold tracking-tight mb-6">
+        {/* Headline Utama */}
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-6">
+          <span className="text-slate-200">Mahasiswa Sistem Informasi</span>
+          <span className="text-slate-500 font-light">|</span>
           <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
-            UI/UX Design
+            UI/UX Designer
           </span>
-          <span className="text-purple-400 font-light">·</span>
-          <span className="bg-gradient-to-r from-purple-400 via-purple-300 to-purple-500 bg-clip-text text-transparent">
-            Digital Marketing
+          <span className="text-slate-500 font-light">|</span>
+          <span className="bg-gradient-to-r from-purple-400 via-purple-300 to-amber-300 bg-clip-text text-transparent">
+            Finalis Gayatama 5
           </span>
         </div>
 
         {/* Kalimat Nilai (Value Proposition) */}
         <p className="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-300 font-normal leading-relaxed mb-8">
-          Merancang produk digital yang <span className="text-white font-semibold">intuitif</span>,{" "}
-          <span className="text-white font-semibold">estetik</span>, dan diakselerasi strategi{" "}
-          <span className="text-cyan-300 font-semibold">pemasaran berbasis data</span> untuk mendorong pertumbuhan bisnis nyata.
+          Berpengalaman merancang <span className="text-white font-semibold">antarmuka web dan mobile multi-peran</span>, alur pengguna, wireframe, dan prototipe interaktif di <span className="text-cyan-300 font-semibold">Figma</span>, dengan dukungan implementasi front-end dan analitik pemasaran digital.
         </p>
 
         {/* Recruiter Quick Info Pills */}
@@ -113,7 +110,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Alumni MSIB VINIX7Batch 5</span>
+            <span>Finalis Gayatama 5 (Okt 2026)</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -142,24 +139,23 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <span>Unduh CV</span>
             </button>
             <a
-              href="/Muhammad_Mirza_Fatih_CV.pdf"
-              download="Muhammad_Mirza_Fatih_CV.pdf"
+              href="/CV_Muhammad_Mirza_Fatih.pdf"
+              download="CV_Muhammad_Mirza_Fatih.pdf"
               className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-colors"
               title="Unduh langsung PDF"
-              aria-label="Unduh langsung berkas PDF CV Mirza"
+              aria-label="Unduh langsung berkas PDF CV Muhammad Mirza Fatih"
             >
               <span className="text-xs font-mono font-bold">.PDF</span>
             </a>
           </div>
         </div>
 
-        {/* Ikon Tautan Sosial: LinkedIn, GitHub, Instagram, Email */}
+        {/* Ikon Tautan Sosial: LinkedIn, GitHub, Instagram, WhatsApp, Email */}
         <div className="flex flex-col items-center gap-3">
           <span className="text-xs text-slate-500 uppercase tracking-widest font-semibold">
-            Taut Menghubungkan
+            Terhubung Langsung
           </span>
-          <div className="flex items-center justify-center gap-3">
-            {/* LinkedIn */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href="https://www.linkedin.com/in/muhammadmirzafatih/"
               target="_blank"
@@ -171,36 +167,44 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <LinkedInIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </a>
 
-            {/* GitHub */}
             <a
               href="https://github.com/MuhammadMirzaFatih"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white transition-all group"
               aria-label="Profil GitHub Muhammad Mirza Fatih"
-              title="GitHub: Mirza Fatih"
+              title="GitHub: MuhammadMirzaFatih"
             >
               <GitHubIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </a>
 
-            {/* Instagram */}
             <a
               href="https://www.instagram.com/madshahab_"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-purple-950/60 border border-slate-800 hover:border-purple-500/40 text-slate-400 hover:text-purple-400 transition-all group"
               aria-label="Profil Instagram Muhammad Mirza Fatih"
-              title="Instagram: @mirzafatih"
+              title="Instagram: @madshahab_"
             >
               <InstagramIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </a>
 
-            {/* Email with copy tooltip */}
+            <a
+              href="https://wa.me/6282332451097"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 text-slate-400 hover:text-emerald-400 transition-all group"
+              aria-label="WhatsApp Muhammad Mirza Fatih"
+              title="WhatsApp: 0823-3245-1097"
+            >
+              <WhatsAppIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            </a>
+
             <button
               onClick={handleCopyEmail}
               className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-400 transition-all group relative"
-              aria-label="Salin alamat email Mirza"
-              title="Klik untuk menyalin email"
+              aria-label="Salin alamat email fatihmirza50@gmail.com"
+              title="Salin email: fatihmirza50@gmail.com"
             >
               {copiedEmail ? (
                 <Check className="w-5 h-5 text-emerald-400 animate-in zoom-in-75 duration-200" />

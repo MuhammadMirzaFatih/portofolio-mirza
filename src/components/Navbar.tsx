@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Menu, X, Download, FileText, Sparkles, ExternalLink } from "lucide-react";
+import { Menu, X, Download, FileText } from "lucide-react";
 
 interface NavbarProps {
   onOpenCvModal: () => void;
@@ -24,7 +24,6 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Section spy
       const sections = ["beranda", "tentang", "proyek", "pengalaman", "kontak"];
       const scrollPosition = window.scrollY + 200;
 
@@ -121,14 +120,14 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             <button
               onClick={onOpenCvModal}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-cyan-500/40 transition-all shadow-sm group"
-              title="Pratinjau CV Interaktif"
+              title="Pratinjau CV"
             >
               <FileText className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
               <span>Lihat CV</span>
             </button>
             <a
-              href="/Muhammad_Mirza_Fatih_CV.pdf"
-              download="Muhammad_Mirza_Fatih_CV.pdf"
+              href="/CV_Muhammad_Mirza_Fatih.pdf"
+              download="CV_Muhammad_Mirza_Fatih.pdf"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 transition-all shadow-cyan-glow hover:shadow-cyan-500/50 hover:scale-[1.02] active:scale-[0.98]"
               aria-label="Unduh Berkas CV PDF Muhammad Mirza Fatih"
             >
@@ -140,8 +139,8 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
           {/* Mobile Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
             <a
-              href="/Muhammad_Mirza_Fatih_CV.pdf"
-              download="Muhammad_Mirza_Fatih_CV.pdf"
+              href="/CV_Muhammad_Mirza_Fatih.pdf"
+              download="CV_Muhammad_Mirza_Fatih.pdf"
               className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1"
               aria-label="Unduh CV PDF"
             >
@@ -194,11 +193,11 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800 border border-slate-700"
             >
               <FileText className="w-4 h-4 text-cyan-400" />
-              <span>Pratinjau CV Interaktif</span>
+              <span>Pratinjau CV</span>
             </button>
             <a
-              href="/Muhammad_Mirza_Fatih_CV.pdf"
-              download="Muhammad_Mirza_Fatih_CV.pdf"
+              href="/CV_Muhammad_Mirza_Fatih.pdf"
+              download="CV_Muhammad_Mirza_Fatih.pdf"
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold text-navy-950 bg-cyan-400 hover:bg-cyan-300 shadow-cyan-glow"
               onClick={() => setMobileMenuOpen(false)}
             >

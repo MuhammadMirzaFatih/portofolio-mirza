@@ -2,16 +2,13 @@
 
 import React from "react";
 import {
-  Briefcase,
   Calendar,
   MapPin,
   Sparkles,
   CheckCircle2,
-  TrendingUp,
-  Award,
-  ArrowUpRight
+  Award
 } from "lucide-react";
-import { experiencesData } from "@/data/experience";
+import { experiencesData, certificationsData } from "@/data/experience";
 
 export default function Experience() {
   return (
@@ -27,21 +24,21 @@ export default function Experience() {
             <span>Jejak Pengalaman</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Pengalaman & Linimasa
+            Pengalaman &amp; Sertifikasi
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Pengalaman praktis di industri dan program percepatan nasional yang membentuk pola pikir desain berbasis konversi dan perilaku pengguna nyata.
+            Rekam jejak magang, studi independen, asistensi pengajaran, dan sertifikasi yang mendukung kesiapan kerja di bidang UI/UX Design.
           </p>
         </div>
 
         {/* Timeline Container */}
-        <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
-          {experiencesData.map((exp, idx) => {
+        <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10 mb-20">
+          {experiencesData.map((exp) => {
             const isCyan = exp.accentColor === "cyan";
 
             return (
               <div key={exp.id} className="relative group">
-                {/* Timeline Dot Marker with Beacon */}
+                {/* Timeline Dot Marker */}
                 <div
                   className={`absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-navy-950 border-2 flex items-center justify-center transition-transform group-hover:scale-125 duration-300 ${
                     isCyan
@@ -58,10 +55,10 @@ export default function Experience() {
 
                 {/* Experience Card */}
                 <div className="rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-slate-700 p-6 sm:p-8 transition-all duration-300 hover:shadow-xl">
-                  {/* Header: Role, Company, Period, Badges */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  {/* Header: Role, Company, Period */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
                         <span
                           className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                             isCyan
@@ -84,58 +81,36 @@ export default function Experience() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-navy-950 px-3 py-1.5 rounded-lg border border-slate-800 self-start sm:self-auto">
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-navy-950 px-3 py-1.5 rounded-lg border border-slate-800 self-start shrink-0">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       <span>{exp.period}</span>
                     </div>
                   </div>
 
                   {/* Role Overview */}
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                  <p className="text-slate-300 text-sm leading-relaxed mb-5 font-normal">
                     {exp.description}
                   </p>
 
-                  {/* Responsibilities */}
-                  <div className="mb-6">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 font-semibold">
-                      Tanggung Jawab & Kontribusi Kunci:
-                    </h4>
-                    <ul className="space-y-2.5">
-                      {exp.keyResponsibilities.map((resp, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                          <CheckCircle2
-                            className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isCyan ? "text-cyan-400" : "text-purple-400"
-                            }`}
-                          />
-                          <span className="leading-relaxed">{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {/* Highlights */}
+                  <ul className="space-y-2.5 mb-5">
+                    {exp.highlights.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            isCyan ? "text-cyan-400" : "text-purple-400"
+                          }`}
+                        />
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  {/* Quantifiable Achievements */}
-                  <div className="p-4 rounded-xl bg-navy-950/90 border border-slate-800/90 mb-6">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 mb-2 font-bold flex items-center gap-1.5">
-                      <Award className="w-4 h-4" />
-                      <span>Pencapaian Terukur:</span>
-                    </h4>
-                    <ul className="space-y-2">
-                      {exp.achievements.map((ach, i) => (
-                        <li key={i} className="text-xs sm:text-sm text-slate-200 flex items-start gap-2">
-                          <span className="text-amber-400 font-bold">•</span>
-                          <span>{ach}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Skills Applied Tags */}
+                  {/* Skills Tags */}
                   <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs text-slate-400 font-medium mr-1">Keahlian:</span>
-                    {exp.skills.map((skill, i) => (
+                    {exp.skills.map((skill) => (
                       <span
-                        key={i}
+                        key={skill}
                         className="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 font-mono text-[11px] border border-slate-700/60"
                       >
                         {skill}
@@ -146,6 +121,39 @@ export default function Experience() {
               </div>
             );
           })}
+        </div>
+
+        {/* Sertifikasi */}
+        <div>
+          <div className="text-center mb-8">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Sertifikasi &amp; Pencapaian
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {certificationsData.map((cert) => (
+              <div
+                key={cert.title}
+                className="p-5 rounded-2xl bg-navy-900/70 border border-slate-800 hover:border-amber-500/30 transition-all flex items-start gap-3.5"
+              >
+                <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-400 shrink-0">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white leading-snug mb-1">
+                    {cert.title}
+                  </h4>
+                  <p className="text-xs text-slate-400">{cert.issuer}</p>
+                  {cert.period && (
+                    <span className="inline-block mt-1.5 text-[11px] font-mono text-amber-300">
+                      {cert.period}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

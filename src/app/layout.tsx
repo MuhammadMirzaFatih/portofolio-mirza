@@ -2,47 +2,38 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mirza | UI/UX Designer & Digital Marketing",
+  title: "Mirza | UI/UX Designer",
   description:
-    "Portofolio Muhammad Mirza Fatih, mahasiswa Sistem Informasi Universitas Negeri Surabaya (UNESA) yang mengincar magang UI/UX Design dengan keunggulan riset usability dan digital marketing berbasis data.",
+    "Portofolio Muhammad Mirza Fatih — Mahasiswa Sistem Informasi Universitas Negeri Surabaya (UNESA) & Finalis Gayatama 5 yang mencari magang UI/UX Design.",
   keywords: [
     "Muhammad Mirza Fatih",
     "Mirza Fatih",
     "UI/UX Designer",
-    "Digital Marketing",
     "Sistem Informasi UNESA",
+    "Finalis Gayatama 5",
     "Portofolio UI/UX",
     "Magang UI/UX Design",
     "Figma",
-    "Usability Testing",
+    "Sidoarjo",
     "Surabaya"
   ],
   authors: [{ name: "Muhammad Mirza Fatih" }],
   creator: "Muhammad Mirza Fatih",
-  metadataBase: new URL("https://portofolio-mirza.vercel.app"),
+  metadataBase: new URL("https://portofolio-muhammad.vercel.app"),
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://portofolio-mirza.vercel.app",
-    title: "Mirza | UI/UX Designer & Digital Marketing",
+    url: "https://portofolio-muhammad.vercel.app",
+    title: "Mirza | UI/UX Designer",
     description:
-      "Merancang produk digital yang intuitif, berdampak, dan diakselerasi strategi pemasaran berbasis data. Lihat 4 studi kasus UI/UX unggulan Muhammad Mirza Fatih.",
+      "Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5. Berpengalaman merancang antarmuka web dan mobile multi-peran serta prototipe interaktif di Figma.",
     siteName: "Portofolio Muhammad Mirza Fatih",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Muhammad Mirza Fatih - UI/UX Designer & Digital Marketing Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mirza | UI/UX Designer & Digital Marketing",
+    title: "Mirza | UI/UX Designer",
     description:
-      "Mahasiswa Sistem Informasi UNESA · Terbuka untuk magang UI/UX Design dengan nilai tambah Digital Marketing.",
-    images: ["/og-image.svg"],
+      "Mahasiswa Sistem Informasi UNESA | UI/UX Designer | Finalis Gayatama 5 — Terbuka untuk magang UI/UX Design.",
   },
   robots: {
     index: true,
