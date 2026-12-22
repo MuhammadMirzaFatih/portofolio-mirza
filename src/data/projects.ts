@@ -4,10 +4,19 @@ export interface ProjectScreenshot {
   fit?: "cover" | "contain";
 }
 
+export interface ProjectMetric {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  filterGroups: ("uiux" | "dev")[];
   role: string;
   period: string;
   tools: string[];
@@ -16,6 +25,7 @@ export interface ProjectItem {
   coverImage: string;
   mediaFit?: "cover" | "contain";
   gallery?: ProjectScreenshot[];
+  metrics?: ProjectMetric[];
   prototypeUrl?: string;
   githubUrl?: string;
 }
@@ -25,6 +35,7 @@ export const projectsData: ProjectItem[] = [
     id: "skillswap",
     title: "SkillSwap",
     category: "Desain UI Aplikasi Mobile · Finalis Gayatama 5",
+    filterGroups: ["uiux"],
     role: "UI Designer (Peran Mahasiswa / Student di Figma)",
     period: "2026",
     tools: ["Figma", "Canva"],
@@ -50,12 +61,13 @@ export const projectsData: ProjectItem[] = [
     id: "edutrack-id",
     title: "EduTrack.id",
     category: "Portal Web Pendidikan · Magang UI/UX VINIX7",
+    filterGroups: ["uiux"],
     role: "UI Designer, UX Designer, UX Researcher",
     period: "Mei – Juni 2026",
     tools: ["Figma"],
     accentColor: "purple",
     summary:
-      "Portal web pendidikan untuk tiga peran (Admin, Guru, Siswa) guna menyederhanakan alur pembuatan tugas, penilaian, dan pelaporan nilai. Saya menyusun kebutuhan fungsional, alur pengguna, arsitektur informasi dashboard, serta wireframe untuk setiap peran. Hasilnya berupa prototipe high-fidelity dan pustaka komponen reusable di Figma agar tampilan konsisten di semua layar.",
+      "Portal web pendidikan untuk tiga peran (Admin, Guru, Siswa) guna menyederhanakan alur pembuatan tugas, penilaian, dan pelaporan nilai termasuk Rapor Digital. Saya menyusun kebutuhan fungsional, alur pengguna, arsitektur informasi dashboard, serta wireframe untuk setiap peran. Hasilnya berupa prototipe high-fidelity dan pustaka komponen reusable di Figma agar tampilan konsisten di semua layar.",
     coverImage: "/projects/edutrack/01-login.jpg",
     mediaFit: "contain",
     gallery: [
@@ -75,6 +87,7 @@ export const projectsData: ProjectItem[] = [
     id: "bolaku",
     title: "Bolaku",
     category: "Desain UI Aplikasi Pemesanan Lapangan · Kelompok 3 SI 2024D",
+    filterGroups: ["uiux"],
     role: "UI Designer (Gaya Visual, Halaman Beranda & Profil beserta Submenu)",
     period: "April – Mei 2025",
     tools: ["Figma"],
@@ -98,12 +111,23 @@ export const projectsData: ProjectItem[] = [
     id: "plusfood",
     title: "PlusFood",
     category: "Marketplace Makanan Surplus · MSIB Batch 5 VINIX7",
-    role: "UI/UX Drafter (~50% Layar Final), Kontributor Back-End Junior, QA Tester",
+    filterGroups: ["uiux", "dev"],
+    role: "UI/UX Drafter (~50% Layar Final), UX Researcher, Kontributor Back-End & QA",
     period: "Agustus – Desember 2026",
-    tools: ["Figma"],
+    tools: [
+      "Figma",
+      "UX Research",
+      "Microsoft Clarity",
+      "Antigravity",
+      "Laravel",
+      "Vue.js",
+      "Inertia.js",
+      "Tailwind CSS",
+      "Supabase",
+    ],
     accentColor: "amber",
     summary:
-      "Proyek utama Studi Independen MSIB Batch 5 berupa marketplace makanan surplus untuk mahasiswa dan UMKM kuliner di sekitar kampus. Saya berperan sebagai UI/UX drafter yang merancang sekitar 50% layar final di Figma sementara sisanya dikerjakan rekan tim, sekaligus berkontribusi di back-end sebagai developer junior dan menguji aplikasi sebagai QA. Aplikasi belum diuji ke pengguna nyata.",
+      "Proyek utama Studi Independen MSIB Batch 5 berupa marketplace makanan surplus untuk mahasiswa dan UMKM kuliner sekitar kampus dengan fitur QR self-pickup. Saya merancang sekitar 50% layar final di Figma, menjalankan UX Research serta Usability Testing (Think-Aloud & Microsoft Clarity pada 3 penguji lapangan), berkontribusi di back-end Laravel/Vue.js dibantu Antigravity, dan melakukan pengujian QA.",
     coverImage: "/projects/plusfood/01-beranda.jpg",
     gallery: [
       { src: "/projects/plusfood/01-beranda.jpg", label: "Beranda Mahasiswa" },
@@ -115,18 +139,24 @@ export const projectsData: ProjectItem[] = [
       { src: "/projects/plusfood/07-scan-qr.jpg", label: "Scan QR Code Mahasiswa" },
       { src: "/projects/plusfood/08-validasi-sukses.jpg", label: "Validasi Tiket Kasir" }
     ],
+    metrics: [
+      { value: 3, label: "Penguji Lapangan" },
+      { value: 100, suffix: "%", label: "Task Success Rate" },
+      { value: 6.0, decimals: 1, suffix: " / 7", label: "Skor SEQ" },
+    ],
     githubUrl: "https://github.com/arya27Q/PlusFood-app",
   },
   {
     id: "vinix7-academy",
     title: "VINIX7 Academy",
     category: "Platform Mini-Course & Penilaian · Proyek Akhir Studi Independen",
-    role: "Front-End Developer (Penentu Kebutuhan Fitur, Peninjau & Penguji)",
+    filterGroups: ["dev"],
+    role: "Frontend Specialist (Kelompok 4 — Design System, Slicing UI & Integrasi API)",
     period: "Agustus – Desember 2026",
-    tools: ["React", "Tailwind CSS", "Vercel"],
+    tools: ["React", "Vite", "Tailwind CSS", "Antigravity", "Vercel"],
     accentColor: "purple",
     summary:
-      "Platform mini-course dan penilaian interaktif dengan mekanisme progressive gating (modul berikutnya terbuka setelah lulus KKM), kuis per modul, dan umpan balik skor. Saya membangun front-end menggunakan React dan Tailwind CSS dengan kode dibantu AI, sementara saya menentukan kebutuhan fitur, meninjau, dan menguji hasilnya. Aplikasi sudah di-hosting di Vercel dan belum diuji ke pengguna nyata.",
+      "Platform mini-course dan penilaian interaktif 10 modul dengan mekanisme progressive gating (KKM 80), rotasi paket soal PG & essay, serta umpan balik skor otomatis. Saya berperan sebagai Frontend Specialist yang menyusun design system, melakukan slicing UI di React, Vite, dan Tailwind CSS v4 dibantu Antigravity, serta meninjau dan menguji alur fungsional. Sudah di-hosting di Vercel dan belum diuji ke pengguna nyata di luar tim.",
     coverImage: "/projects/vinix-academy/01-beranda.jpg",
     gallery: [
       { src: "/projects/vinix-academy/01-beranda.jpg", label: "Beranda Dashboard" },
@@ -143,12 +173,13 @@ export const projectsData: ProjectItem[] = [
     id: "recynect",
     title: "RecyNect",
     category: "Smart Matching Engine Daur Ulang · Lomba Web App Logicodix",
+    filterGroups: ["dev"],
     role: "Tech Lead & Full-Stack Developer (Matching Engine & Modul Mitra Pengelola)",
     period: "November 2026",
-    tools: ["Express.js", "TypeScript", "Next.js", "Prisma ORM", "MySQL"],
+    tools: ["Express.js", "TypeScript", "Next.js", "Prisma ORM", "MySQL", "Antigravity"],
     accentColor: "cyan",
     summary:
-      "Aplikasi web Smart Matching Engine untuk lomba web app Logicodix yang menghubungkan masyarakat dengan mitra pengelola sampah daur ulang. Saya berperan sebagai Tech Lead dan Full-Stack Developer yang mengembangkan matching engine serta modul mitra pengelola. Dibangun menggunakan Express.js, TypeScript, Next.js, Prisma ORM, dan MySQL.",
+      "Aplikasi web Smart Matching Engine untuk lomba web app Logicodix yang menghubungkan masyarakat dengan mitra pengelola sampah daur ulang. Saya berperan sebagai Tech Lead dan Full-Stack Developer yang mengembangkan matching engine serta modul mitra pengelola. Dibangun menggunakan Express.js, TypeScript, Next.js, Prisma ORM, dan MySQL dengan dukungan Antigravity.",
     coverImage: "/projects/recynect/01-beranda.jpg",
     gallery: [
       { src: "/projects/recynect/01-beranda.jpg", label: "Beranda RecyNect" },
@@ -166,12 +197,13 @@ export const projectsData: ProjectItem[] = [
     id: "jenjang",
     title: "Jenjang",
     category: "Aplikasi Mobile Analisis Kesenjangan Keterampilan · Tugas Besar Individu",
-    role: "Mobile Developer & Perancang Sistem (Individu, Kode Dibantu AI)",
+    filterGroups: ["dev"],
+    role: "Mobile Developer & Perancang Sistem (Individu, Dibantu Antigravity)",
     period: "November – Desember 2026",
-    tools: ["Flutter"],
+    tools: ["Flutter", "Antigravity"],
     accentColor: "amber",
     summary:
-      "Tugas besar individu mata kuliah Pemrograman Aplikasi Bergerak berupa aplikasi mobile berbasis Flutter untuk dua peran, yakni pengguna dan admin. Menghadirkan analisis kesenjangan keterampilan berbobot berbasis aturan serta roadmap belajar mingguan secara otomatis. Pengembangan kode dibantu AI di bawah arahan saya.",
+      "Tugas besar individu mata kuliah Pemrograman Aplikasi Bergerak berupa aplikasi mobile berbasis Flutter untuk dua peran, yakni pengguna dan admin. Menghadirkan analisis kesenjangan keterampilan berbobot berbasis aturan serta roadmap belajar mingguan secara otomatis. Pengembangan kode dibantu Antigravity di bawah arahan saya.",
     coverImage: "/projects/jenjang/01-beranda-pengguna.jpg",
     mediaFit: "contain",
     gallery: [

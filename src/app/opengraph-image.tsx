@@ -153,7 +153,7 @@ export default function OpenGraphImage() {
                 fontWeight: 600,
               }}
             >
-              UNESA · IPK 3,61/4,00
+              S1 Sistem Informasi UNESA
             </div>
             <div
               style={{

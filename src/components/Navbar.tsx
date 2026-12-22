@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X, Download, FileText } from "lucide-react";
 
 interface NavbarProps {
@@ -10,7 +10,15 @@ interface NavbarProps {
 export default function Navbar({ onOpenCvModal }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>("beranda");
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [mobileClosing, setMobileClosing] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
+
+  const navContainerRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
 
   const navLinks = [
     { label: "Beranda", href: "#beranda" },
@@ -19,6 +27,22 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
     { label: "Pengalaman", href: "#pengalaman" },
     { label: "Kontak", href: "#kontak" },
   ];
+
+  const updatePill = useCallback(() => {
+    const activeLink = linkRefs.current[activeSection];
+    if (activeLink) {
+      setPillStyle({
+        left: activeLink.offsetLeft,
+        width: activeLink.offsetWidth,
+      });
+    }
+  }, [activeSection]);
+
+  useEffect(() => {
+    updatePill();
+    window.addEventListener("resize", updatePill);
+    return () => window.removeEventListener("resize", updatePill);
+  }, [updatePill]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,17 +63,37 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const closeMobileMenu = () => {
+    if (!mobileMenuOpen || mobileClosing) return;
+    setMobileClosing(true);
+    setTimeout(() => {
+      setMobileMenuOpen(false);
+      setMobileClosing(false);
+    }, 170);
+  };
+
+  const toggleMobileMenu = () => {
+    if (mobileMenuOpen) {
+      closeMobileMenu();
+    } else {
+      setMobileMenuOpen(true);
+    }
+  };
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
     const targetId = href.replace("#", "");
+    setActiveSection(targetId);
+    closeMobileMenu();
+
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      const navHeight = 70;
+      const navHeight = 72;
       const targetPosition = targetElement.offsetTop - navHeight;
       window.scrollTo({
         top: targetPosition,
@@ -60,66 +104,83 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pt-[env(safe-area-inset-top)] ${
         scrolled
-          ? "bg-navy-950/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20"
+          ? "bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20"
           : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           {/* Logo / Brand */}
           <a
             href="#beranda"
             onClick={(e) => handleNavClick(e, "#beranda")}
-            className="flex items-center gap-2.5 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus:outline-none min-w-0 btn-squeeze"
             aria-label="Kembali ke Beranda Muhammad Mirza Fatih"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 p-[1.5px] transition-transform duration-300 group-hover:scale-105">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 p-[1.5px] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <div className="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
                 <span className="font-extrabold text-cyan-400 text-base tracking-tighter">M</span>
               </div>
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm font-bold text-slate-100 group-hover:text-cyan-400 transition-colors truncate">
                 Muhammad Mirza Fatih
               </span>
-              <span className="text-[10px] font-medium text-slate-400 hidden xs:block">
+              <span className="text-[10px] font-medium text-slate-400 hidden sm:block">
                 UI/UX Designer
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+          {/* Desktop Navigation with Sliding Active Pill (#6) */}
+          <nav
+            ref={navContainerRef}
+            className="hidden lg:flex items-center gap-1 relative p-1 rounded-xl bg-navy-900/50 border border-slate-800/60"
+            aria-label="Navigasi Utama"
+          >
+            {/* Sliding active background indicator */}
+            {pillStyle.width > 0 && (
+              <span
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${pillStyle.left - 4}px)`,
+                  width: `${pillStyle.width}px`,
+                  transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className="absolute top-1 bottom-1 left-1 rounded-lg bg-cyan-950/80 border border-cyan-500/30 transition-all duration-300 pointer-events-none"
+              />
+            )}
+
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const id = link.href.replace("#", "");
+              const isActive = activeSection === id;
               return (
                 <a
                   key={link.href}
+                  ref={(el) => {
+                    linkRefs.current[id] = el;
+                  }}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 relative ${
-                    isActive
-                      ? "text-cyan-400 bg-cyan-950/40 border border-cyan-500/20"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/40"
+                  className={`relative z-10 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200 btn-squeeze ${
+                    isActive ? "text-cyan-300 font-semibold" : "text-slate-300 hover:text-white"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-cyan-400 rounded-full" />
-                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Desktop CTA Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Desktop & Tablet CTA Buttons */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
+              type="button"
               onClick={onOpenCvModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-cyan-500/40 transition-all shadow-sm group"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-cyan-500/40 shadow-sm group btn-squeeze min-h-[38px]"
               title="Pratinjau CV"
             >
               <FileText className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
@@ -128,7 +189,7 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             <a
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 transition-all shadow-cyan-glow hover:shadow-cyan-500/50 hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 shadow-cyan-glow hover:shadow-cyan-500/50 btn-squeeze min-h-[38px]"
               aria-label="Unduh Berkas CV PDF Muhammad Mirza Fatih"
             >
               <Download className="w-3.5 h-3.5" />
@@ -136,20 +197,21 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             </a>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile & Tablet Hamburger Button (< lg so iPad portrait also gets clean drawer) */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <a
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1"
+              className="px-3 py-2 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1.5 btn-squeeze min-h-[40px]"
               aria-label="Unduh CV PDF"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="text-[11px]">CV</span>
+              <span>CV</span>
             </a>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-300 hover:text-white bg-slate-800/60 border border-slate-700/60 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              type="button"
+              onClick={toggleMobileMenu}
+              className="p-2.5 rounded-xl text-slate-300 hover:text-white bg-slate-800/70 border border-slate-700/70 focus:outline-none focus:ring-2 focus:ring-cyan-400 btn-squeeze min-h-[40px] min-w-[40px] flex items-center justify-center"
               aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={mobileMenuOpen}
             >
@@ -159,10 +221,14 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile & Tablet Drawer Menu with Enter & Exit Animation (#17) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-navy-950/95 backdrop-blur-xl border-b border-slate-800 px-5 pt-3 pb-6 animate-in slide-in-from-top duration-200">
-          <nav className="flex flex-col space-y-2 mb-5" aria-label="Menu Ponsel">
+        <div
+          className={`lg:hidden bg-navy-950/95 backdrop-blur-xl border-b border-slate-800 px-4 sm:px-6 pt-3 pb-6 ${
+            mobileClosing ? "drawer-exit" : "drawer-enter"
+          }`}
+        >
+          <nav className="flex flex-col space-y-1.5 mb-5" aria-label="Menu Ponsel dan Tablet">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
@@ -170,7 +236,7 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between ${
+                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors flex items-center justify-between btn-squeeze min-h-[44px] ${
                     isActive
                       ? "text-cyan-400 bg-cyan-950/50 border border-cyan-500/20"
                       : "text-slate-300 hover:bg-slate-800/50"
@@ -184,13 +250,14 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             })}
           </nav>
 
-          <div className="flex flex-col gap-2.5 pt-3 border-t border-slate-800/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-800/80">
             <button
+              type="button"
               onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenCvModal();
+                closeMobileMenu();
+                setTimeout(onOpenCvModal, 180);
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800 border border-slate-700"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800 border border-slate-700 btn-squeeze min-h-[44px]"
             >
               <FileText className="w-4 h-4 text-cyan-400" />
               <span>Pratinjau CV</span>
@@ -198,8 +265,8 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             <a
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold text-navy-950 bg-cyan-400 hover:bg-cyan-300 shadow-cyan-glow"
-              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold text-navy-950 bg-cyan-400 hover:bg-cyan-300 shadow-cyan-glow btn-squeeze min-h-[44px]"
+              onClick={closeMobileMenu}
             >
               <Download className="w-4 h-4" />
               <span>Unduh Berkas CV (.PDF)</span>
