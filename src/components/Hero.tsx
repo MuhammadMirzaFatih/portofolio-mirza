@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   ArrowRight,
   Download,
   Mail,
-  Check,
   Sparkles,
   ChevronDown,
   GraduationCap
@@ -17,16 +16,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenCvModal }: HeroProps) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
   const emailAddress = "fatihmirza50@gmail.com";
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText(emailAddress);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
-  };
 
   const handleScrollToProjects = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -200,23 +190,14 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <WhatsAppIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </a>
 
-            <button
-              onClick={handleCopyEmail}
-              className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-400 transition-all group relative"
-              aria-label="Salin alamat email fatihmirza50@gmail.com"
-              title="Salin email: fatihmirza50@gmail.com"
+            <a
+              href={`mailto:${emailAddress}?subject=Peluang%20Magang%20UI/UX%20Design%20-%20Muhammad%20Mirza%20Fatih`}
+              className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-400 transition-all group"
+              aria-label={`Kirim email ke ${emailAddress}`}
+              title={`Email: ${emailAddress}`}
             >
-              {copiedEmail ? (
-                <Check className="w-5 h-5 text-emerald-400 animate-in zoom-in-75 duration-200" />
-              ) : (
-                <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              )}
-              {copiedEmail && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-emerald-500 text-navy-950 text-[10px] font-bold whitespace-nowrap shadow-md">
-                  Tersalin!
-                </span>
-              )}
-            </button>
+              <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            </a>
           </div>
         </div>
 
