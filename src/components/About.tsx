@@ -44,7 +44,7 @@ export default function About() {
   ];
 
   return (
-    <section id="tentang" className="py-16 sm:py-24 lg:py-28 relative">
+    <section id="tentang" className="py-16 sm:py-24 lg:py-28 relative overflow-x-clip">
       {/* Background accents */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-purple-600/5 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-cyan-600/5 blur-[120px] pointer-events-none" />

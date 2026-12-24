@@ -28,7 +28,7 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
   };
 
   return (
-    <section id="kontak" className="py-16 sm:py-24 lg:py-28 relative">
+    <section id="kontak" className="py-16 sm:py-24 lg:py-28 relative overflow-x-clip">
       {/* Background glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[600px] h-[300px] bg-cyan-600/10 blur-[150px] pointer-events-none" />
 
@@ -151,7 +151,7 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-1">
                   LinkedIn
                 </span>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2 break-words">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-2 break-all sm:break-normal">
                   linkedin.com/in/muhammadmirzafatih
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed mb-5">

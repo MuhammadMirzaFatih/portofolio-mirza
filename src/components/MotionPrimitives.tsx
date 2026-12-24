@@ -239,12 +239,12 @@ export function SlidingTabs<T extends string>({
   }, [updateIndicator, tabs]);
 
   return (
-    <div className="flex justify-center mb-10 overflow-x-auto pb-1">
+    <div className="flex mb-8 sm:mb-10 overflow-x-auto no-scrollbar pb-1 px-1">
       <div
         ref={containerRef}
         role="tablist"
         aria-label={ariaLabel}
-        className="relative inline-flex items-center gap-1 p-1.5 rounded-2xl bg-navy-900/90 border border-slate-800 shadow-lg max-w-full"
+        className="relative inline-flex items-center gap-1 p-1 sm:p-1.5 rounded-2xl bg-navy-900/90 border border-slate-800 shadow-lg mx-auto"
       >
         <span
           aria-hidden="true"
@@ -253,7 +253,7 @@ export function SlidingTabs<T extends string>({
             width: `${indicator.width}px`,
             transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
           }}
-          className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 shadow-cyan-glow transition-all duration-300 pointer-events-none"
+          className="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 left-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 shadow-cyan-glow transition-all duration-300 pointer-events-none"
         />
 
         {tabs.map((tab) => {
@@ -268,7 +268,7 @@ export function SlidingTabs<T extends string>({
               type="button"
               aria-selected={isActive}
               onClick={() => onChange(tab.id)}
-              className={`relative z-10 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 btn-squeeze min-h-[40px] flex items-center gap-1.5 ${
+              className={`relative z-10 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 btn-squeeze min-h-[38px] sm:min-h-[40px] flex items-center gap-1 sm:gap-1.5 ${
                 isActive
                   ? "text-navy-950 font-bold"
                   : "text-slate-300 hover:text-white"

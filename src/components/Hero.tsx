@@ -34,7 +34,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
   return (
     <section
       id="beranda"
-      className="relative min-h-[92dvh] sm:min-h-[100dvh] pt-24 sm:pt-32 pb-16 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[100dvh] pt-20 sm:pt-32 pb-10 sm:pb-16 flex items-center justify-center overflow-hidden"
     >
       {/* Figma-style decorative background canvas grid & spotlights */}
       <div className="absolute inset-0 pointer-events-none">
@@ -54,7 +54,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 w-full">
         {/* Availability Badge */}
         <Reveal variant="scale-in" delay={0}>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide mb-6 shadow-sm hover:border-emerald-400/50 transition-colors">
+          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-semibold tracking-wide mb-4 sm:mb-6 shadow-sm hover:border-emerald-400/50 transition-colors">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -65,7 +65,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
 
         {/* Sapaan Utama */}
         <Reveal variant="fade-up" delay={70}>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight mb-4">
+          <h1 className="text-[2.2rem] leading-[1.12] sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight mb-3 sm:mb-4">
             Halo, saya{" "}
             <span className="relative inline-block">
               <span className="text-white">Muhammad</span>
@@ -78,13 +78,13 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
 
         {/* Headline Utama */}
         <Reveal variant="fade-up" delay={140}>
-          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-6">
-            <span className="text-slate-200">Mahasiswa Sistem Informasi</span>
-            <span className="text-slate-500 font-light">|</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-2.5 gap-y-1 text-[14px] sm:text-xl md:text-2xl font-bold tracking-tight mb-4 sm:mb-6">
+            <span className="w-full sm:w-auto text-slate-200">Mahasiswa Sistem Informasi</span>
+            <span className="hidden sm:inline text-slate-500 font-light" aria-hidden="true">|</span>
             <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
               UI/UX Designer
             </span>
-            <span className="text-slate-500 font-light">|</span>
+            <span className="text-slate-500 font-light" aria-hidden="true">|</span>
             <span className="bg-gradient-to-r from-purple-400 via-purple-300 to-amber-300 bg-clip-text text-transparent">
               Finalis Gayatama 5
             </span>
@@ -93,23 +93,23 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
 
         {/* Kalimat Nilai */}
         <Reveal variant="fade-up" delay={210}>
-          <p className="max-w-2xl mx-auto text-sm sm:text-lg md:text-xl text-slate-300 font-normal leading-relaxed mb-8 px-1">
+          <p className="max-w-[36ch] sm:max-w-2xl mx-auto text-[13px] sm:text-lg md:text-xl text-slate-300 font-normal leading-relaxed mb-6 sm:mb-8 px-1">
             Berpengalaman merancang <span className="text-white font-semibold">antarmuka web dan mobile multi-peran</span>, alur pengguna, wireframe, dan prototipe interaktif di <span className="text-cyan-300 font-semibold">Figma</span>, dengan dukungan implementasi front-end dan analitik pemasaran digital.
           </p>
         </Reveal>
 
         {/* Recruiter Quick Info Pills */}
         <Reveal variant="fade-up" delay={260}>
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-slate-300 mb-9">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 text-[11px] sm:text-sm text-slate-300 mb-7 sm:mb-9">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
               <GraduationCap className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
               <span>S1 Sistem Informasi UNESA</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
               <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />
               <span>Finalis Gayatama 5 (Okt 2026)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-navy-900/80 border border-slate-800 text-slate-300">
               <FigmaIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Figma &amp; Prototyping</span>
             </div>
@@ -118,11 +118,11 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
 
         {/* Dua Tombol CTA Utama dengan Button Squeeze (#1) */}
         <Reveal variant="fade-up" delay={320}>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 mb-11 max-w-md sm:max-w-none mx-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 mb-8 sm:mb-11 w-full max-w-[330px] sm:max-w-none mx-auto">
             <a
               href="#proyek"
               onClick={handleScrollToProjects}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 shadow-cyan-glow hover:shadow-cyan-400/60 cursor-pointer group btn-squeeze min-h-[46px]"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-sm text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 shadow-cyan-glow hover:shadow-cyan-400/60 cursor-pointer group btn-squeeze min-h-[44px]"
             >
               <span>Lihat Proyek</span>
               <ArrowRight className="w-4 h-4 text-navy-950 group-hover:translate-x-1 transition-transform" />
@@ -132,7 +132,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenCvModal}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-cyan-500/40 group shadow-sm btn-squeeze min-h-[46px]"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-cyan-500/40 group shadow-sm btn-squeeze min-h-[44px]"
                 title="Buka Pratinjau CV"
               >
                 <Download className="w-4 h-4 text-cyan-400 group-hover:translate-y-0.5 transition-transform" />
@@ -141,7 +141,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <a
                 href="/CV_Muhammad_Mirza_Fatih.pdf"
                 download="CV_Muhammad_Mirza_Fatih.pdf"
-                className="p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-colors btn-squeeze min-h-[46px] flex items-center justify-center"
+                className="px-3.5 py-3 sm:p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-colors btn-squeeze min-h-[44px] flex items-center justify-center"
                 title="Unduh langsung PDF"
                 aria-label="Unduh langsung berkas PDF CV Muhammad Mirza Fatih"
               >

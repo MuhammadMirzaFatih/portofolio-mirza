@@ -57,7 +57,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="pengalaman" className="py-16 sm:py-24 lg:py-28 relative">
+    <section id="pengalaman" className="py-16 sm:py-24 lg:py-28 relative overflow-x-clip">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/3 w-80 h-80 bg-purple-600/5 blur-[120px] pointer-events-none" />
 
@@ -79,7 +79,7 @@ export default function Experience() {
         </Reveal>
 
         {/* Timeline Container */}
-        <div className="relative border-l-2 border-slate-800 ml-3 sm:ml-8 pl-5 sm:pl-10 space-y-8 sm:space-y-10 mb-20">
+        <div className="relative border-l-2 border-slate-800 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8 sm:space-y-10 mb-20">
           {experiencesData.map((exp, idx) => {
             const isCyan = exp.accentColor === "cyan";
 
@@ -88,7 +88,7 @@ export default function Experience() {
                 <div className="relative group">
                   {/* Timeline Dot Marker */}
                   <div
-                    className={`absolute -left-[29px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-navy-950 border-2 flex items-center justify-center transition-transform group-hover:scale-125 duration-300 ${
+                    className={`absolute -left-[37px] sm:-left-[53px] top-1.5 w-6 h-6 rounded-full bg-navy-950 border-2 flex items-center justify-center transition-transform group-hover:scale-125 duration-300 ${
                       isCyan
                         ? "border-cyan-400 text-cyan-400 shadow-cyan-glow/50"
                         : "border-purple-400 text-purple-400 shadow-purple-glow/50"
