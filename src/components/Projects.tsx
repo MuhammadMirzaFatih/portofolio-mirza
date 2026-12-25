@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   ExternalLink,
-  Sparkles,
   Calendar,
-  UserCheck,
   ChevronLeft,
   ChevronRight,
-  Expand,
-  X
+  Maximize2,
+  X,
+  ArrowRight,
+  BookOpen,
 } from "lucide-react";
 import { GitHubIcon } from "@/components/Icons";
 import { projectsData, ProjectItem, ProjectScreenshot } from "@/data/projects";
@@ -19,7 +20,7 @@ import {
   ShimmerImage,
   SlidingTabOption,
   SlidingTabs,
-  useFlipGrid
+  useFlipGrid,
 } from "@/components/MotionPrimitives";
 
 type ProjectFilter = "all" | "uiux" | "dev";
@@ -27,9 +28,11 @@ type ProjectFilter = "all" | "uiux" | "dev";
 function ProjectMedia({
   project,
   onOpenLightbox,
+  compact = false,
 }: {
   project: ProjectItem;
   onOpenLightbox: (project: ProjectItem, index: number) => void;
+  compact?: boolean;
 }) {
   const images: ProjectScreenshot[] =
     project.gallery && project.gallery.length > 0
@@ -53,7 +56,9 @@ function ProjectMedia({
   return (
     <div
       onClick={() => onOpenLightbox(project, currentIndex)}
-      className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-navy-950 border border-slate-800/80 mb-5 group-hover:border-cyan-500/30 transition-all duration-300 cursor-pointer"
+      className={`relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-paper-100 border border-rule-200 group-hover:border-rule-300 transition-colors cursor-pointer ${
+        compact ? "mb-5" : ""
+      }`}
       title={`Klik untuk memperbesar tampilan ${project.title}`}
     >
       <ShimmerImage
@@ -65,63 +70,65 @@ function ProjectMedia({
         loading="lazy"
         className={
           (current.fit ?? project.mediaFit) === "contain"
-            ? "object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
-            : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            ? "object-contain p-2.5 transition-transform duration-500 group-hover:scale-[1.01]"
+            : "object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
         }
       />
 
       {/* Screen caption & expand hint */}
       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
         {hasMultiple ? (
-          <span className="px-2.5 py-1 rounded-lg bg-navy-950/85 backdrop-blur-sm border border-slate-700/80 text-[11px] font-medium text-slate-200 truncate max-w-[78%]">
+          <span className="px-2.5 py-1 rounded-md bg-white/92 backdrop-blur-sm border border-rule-200 text-[11px] font-medium text-ink-900 truncate max-w-[78%] shadow-sm">
             {currentIndex + 1}/{images.length} · {current.label}
           </span>
         ) : (
           <span />
         )}
-        <span className="p-1.5 rounded-lg bg-navy-950/85 backdrop-blur-sm border border-slate-700/80 text-slate-200 opacity-85 group-hover:opacity-100 transition-opacity shrink-0">
-          <Expand className="w-3.5 h-3.5" />
+        <span className="p-1.5 rounded-md bg-white/92 backdrop-blur-sm border border-rule-200 text-ink-700 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-sm">
+          <Maximize2 className="w-3.5 h-3.5" />
         </span>
       </div>
 
-      {/* Carousel Controls */}
+      {/* Left/Right Controls */}
       {hasMultiple && (
         <>
           <button
             type="button"
             onClick={handlePrev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-navy-950/85 hover:bg-cyan-400 text-white hover:text-navy-950 border border-slate-700 shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 btn-squeeze min-h-[36px] min-w-[36px] flex items-center justify-center"
-            aria-label={`Tampilan ${project.title} sebelumnya`}
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/92 hover:bg-white border border-rule-200 text-ink-900 flex items-center justify-center opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all shadow-sm btn-squeeze"
+            aria-label={`Layar sebelumnya untuk ${project.title}`}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={handleNext}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-navy-950/85 hover:bg-cyan-400 text-white hover:text-navy-950 border border-slate-700 shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 btn-squeeze min-h-[36px] min-w-[36px] flex items-center justify-center"
-            aria-label={`Tampilan ${project.title} berikutnya`}
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/92 hover:bg-white border border-rule-200 text-ink-900 flex items-center justify-center opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all shadow-sm btn-squeeze"
+            aria-label={`Layar berikutnya untuk ${project.title}`}
           >
             <ChevronRight className="w-4 h-4" />
           </button>
-
-          {/* Dots */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-950/85 backdrop-blur-sm border border-slate-800 max-w-[90%] overflow-x-auto"
-          >
-            {images.map((img, idx) => (
-              <button
-                key={img.src}
-                type="button"
-                onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 rounded-full transition-all shrink-0 ${
-                  idx === currentIndex ? "w-4 bg-cyan-400" : "w-1.5 bg-slate-500 hover:bg-slate-300"
-                }`}
-                aria-label={`Pilih gambar ${idx + 1}: ${img.label}`}
-              />
-            ))}
-          </div>
         </>
+      )}
+
+      {/* Bottom dot bar */}
+      {hasMultiple && (
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-sm border border-rule-200 shadow-sm">
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setCurrentIndex(i);
+              }}
+              className={`h-1.5 rounded-full transition-all ${
+                i === currentIndex ? "w-4 bg-ink-900" : "w-1.5 bg-rule-300 hover:bg-ink-500"
+              }`}
+              aria-label={`Lihat layar ${i + 1}: ${img.label}`}
+            />
+          ))}
+        </div>
       )}
     </div>
   );
@@ -129,37 +136,37 @@ function ProjectMedia({
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
-  const [lightbox, setLightbox] = useState<{
-    project: ProjectItem;
-    index: number;
-  } | null>(null);
+  const [lightbox, setLightbox] = useState<{ project: ProjectItem; index: number } | null>(null);
   const [lightboxClosing, setLightboxClosing] = useState(false);
+
+  const featuredProjects = projectsData.filter((p) => p.featured);
+  const secondaryProjects = projectsData.filter((p) => !p.featured);
 
   const { registerItem, capturePositions } = useFlipGrid(activeFilter);
 
   const tabs: SlidingTabOption<ProjectFilter>[] = [
-    { id: "all", label: "Semua", count: projectsData.length },
+    { id: "all", label: "Semua", count: secondaryProjects.length },
     {
       id: "uiux",
       label: "UI/UX Design",
-      count: projectsData.filter((p) => p.filterGroups.includes("uiux")).length,
+      count: secondaryProjects.filter((p) => p.filterGroups.includes("uiux")).length,
     },
     {
       id: "dev",
       label: "Web & Mobile",
-      count: projectsData.filter((p) => p.filterGroups.includes("dev")).length,
+      count: secondaryProjects.filter((p) => p.filterGroups.includes("dev")).length,
     },
   ];
 
-  const visibleProjects =
+  const visibleSecondary =
     activeFilter === "all"
-      ? projectsData
-      : projectsData.filter((p) => p.filterGroups.includes(activeFilter));
+      ? secondaryProjects
+      : secondaryProjects.filter((p) => p.filterGroups.includes(activeFilter));
 
-  const handleFilterChange = (nextFilter: ProjectFilter) => {
-    if (nextFilter === activeFilter) return;
+  const handleFilterChange = (next: ProjectFilter) => {
+    if (next === activeFilter) return;
     capturePositions();
-    setActiveFilter(nextFilter);
+    setActiveFilter(next);
   };
 
   const closeLightbox = () => {
@@ -168,7 +175,7 @@ export default function Projects() {
     setTimeout(() => {
       setLightbox(null);
       setLightboxClosing(false);
-    }, 180);
+    }, 170);
   };
 
   useEffect(() => {
@@ -212,45 +219,178 @@ export default function Projects() {
     : [];
 
   return (
-    <section id="proyek" className="py-16 sm:py-24 lg:py-28 relative overflow-x-clip">
-      {/* Background radial glow */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-cyan-600/5 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-1/4 w-96 h-96 bg-purple-600/5 blur-[140px] pointer-events-none" />
-
+    <section id="proyek" className="py-16 sm:py-24 border-b border-rule-200 overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <Reveal variant="fade-up">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Karya Pilihan</span>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 sm:mb-12 border-b border-rule-200">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
+                02 / Studi Kasus &amp; Karya
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight">
+                Studi Kasus Unggulan
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-              Proyek &amp; Prototipe
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Diurutkan dari karya UI/UX Design hingga proyek pengembangan web dan aplikasi mobile yang mendukung pemahaman teknis produk.
+            <p className="text-sm text-ink-700 max-w-md">
+              Tiga karya UI/UX inti dilengkapi halaman studi kasus terstruktur mengenai masalah, keputusan desain, alur peran, dan hasil evaluasi.
             </p>
           </div>
         </Reveal>
 
-        {/* Sliding Tabs Filter (#6) */}
-        <Reveal variant="fade-up" delay={80}>
-          <SlidingTabs
-            tabs={tabs}
-            activeTab={activeFilter}
-            onChange={handleFilterChange}
-            ariaLabel="Filter kategori proyek"
-          />
-        </Reveal>
+        {/* Featured Case Studies (SkillSwap, EduTrack.id, PlusFood) */}
+        <div className="space-y-6 sm:space-y-8 mb-20">
+          {featuredProjects.map((project, idx) => (
+            <Reveal key={project.id} variant="fade-up" delay={idx * 60}>
+              <article className="group rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial hover:shadow-editorial-hover p-5 sm:p-7 lg:p-8 spring-card">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                  {/* Visual Preview */}
+                  <div className="lg:col-span-6">
+                    <ProjectMedia
+                      project={project}
+                      onOpenLightbox={(proj, i) => setLightbox({ project: proj, index: i })}
+                    />
+                  </div>
 
-        {/* Project Cards Grid with FLIP Layout Animation (#15) & Staggered Reveal (#8, #14) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          {visibleProjects.map((project, idx) => {
-            const isCyan = project.accentColor === "cyan";
-            const isPurple = project.accentColor === "purple";
+                  {/* Case Study Details */}
+                  <div className="lg:col-span-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="text-xs font-mono font-semibold text-studio-600">
+                          {project.indexLabel} · {project.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-mono text-ink-500">
+                          <Calendar className="w-3.5 h-3.5" />
+                          <span>{project.period}</span>
+                        </span>
+                      </div>
 
-            return (
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight mb-2">
+                        {project.title}
+                      </h3>
+
+                      {/* Peran Saya clearly visible */}
+                      <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-paper-50 border border-rule-200 text-xs sm:text-sm">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-500 block mb-0.5">
+                          Peran Saya
+                        </span>
+                        <span className="font-semibold text-ink-900">{project.role}</span>
+                      </div>
+
+                      <p className="text-sm text-ink-700 leading-relaxed mb-5">
+                        {project.summary}
+                      </p>
+
+                      {/* Verified Metrics (PlusFood) */}
+                      {project.metrics && project.metrics.length > 0 && (
+                        <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-paper-50 border border-rule-200 mb-5">
+                          {project.metrics.map((metric) => (
+                            <div key={metric.label} className="text-center px-1">
+                              <div className="text-sm sm:text-base font-extrabold text-ink-900">
+                                <CountUpNumber
+                                  end={metric.value}
+                                  decimals={metric.decimals ?? 0}
+                                  prefix={metric.prefix}
+                                  suffix={metric.suffix}
+                                />
+                              </div>
+                              <div className="text-[10px] sm:text-[11px] text-ink-500 leading-tight mt-0.5">
+                                {metric.label}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Tools */}
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {project.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2.5 py-1 rounded-md bg-paper-50 border border-rule-200 text-ink-700 font-mono text-[11px]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-rule-200">
+                      {project.caseStudySlug && (
+                        <Link
+                          href={`/proyek/${project.caseStudySlug}`}
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[42px]"
+                        >
+                          <BookOpen className="w-4 h-4" />
+                          <span>Baca Studi Kasus</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
+
+                      {project.prototypeUrl && (
+                        <a
+                          href={project.prototypeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 transition-colors btn-squeeze min-h-[42px]"
+                          aria-label={`Lihat prototipe ${project.title} di tab baru`}
+                        >
+                          <span>Lihat Prototipe</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-ink-500" />
+                        </a>
+                      )}
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 transition-colors btn-squeeze min-h-[42px]"
+                          aria-label={`Lihat repositori GitHub ${project.title} di tab baru`}
+                        >
+                          <GitHubIcon className="w-3.5 h-3.5" />
+                          <span>Lihat GitHub</span>
+                          <ExternalLink className="w-3 h-3 text-ink-500" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Supporting Projects Sub-section */}
+        <div>
+          <Reveal variant="fade-up">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest text-ink-500 block mb-1.5">
+                  Proyek Pendukung
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight">
+                  Eksplorasi Desain &amp; Implementasi Teknis
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-ink-500 max-w-sm">
+                Karya pendukung UI/UX serta pengembangan web &amp; mobile yang memperkuat pemahaman implementasi produk.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal variant="fade-up" delay={60}>
+            <SlidingTabs
+              tabs={tabs}
+              activeTab={activeFilter}
+              onChange={handleFilterChange}
+              ariaLabel="Filter proyek pendukung"
+            />
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {visibleSecondary.map((project, idx) => (
               <div
                 key={project.id}
                 ref={registerItem(project.id)}
@@ -258,140 +398,98 @@ export default function Projects() {
               >
                 <Reveal
                   variant="fade-up"
-                  delay={Math.min(idx * 75, 300)}
+                  delay={Math.min(idx * 60, 240)}
                   className="w-full flex"
                 >
-                  <article className="w-full group relative rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-slate-700 flex flex-col justify-between overflow-hidden hover:shadow-2xl hover:shadow-cyan-950/40 spring-card">
-                    {/* Glow accent bar at top of card */}
-                    <div
-                      className={`h-1 w-full ${
-                        isCyan
-                          ? "bg-gradient-to-r from-cyan-400 to-cyan-600"
-                          : isPurple
-                          ? "bg-gradient-to-r from-purple-400 to-purple-600"
-                          : "bg-gradient-to-r from-amber-400 to-amber-600"
-                      }`}
-                    />
-
-                    <div className="p-5 sm:p-7 flex flex-col flex-1 justify-between">
-                      <div>
-                        {/* Peran Saya (Jelas di bagian paling atas kartu) */}
-                        <div className="mb-4 p-3 rounded-xl bg-navy-950/90 border border-purple-500/25 flex items-start gap-2.5">
-                          <UserCheck className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                          <div className="min-w-0">
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-purple-300 block">
-                              Peran Saya
-                            </span>
-                            <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                              {project.role}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Cover Image / Interactive Carousel */}
-                        <ProjectMedia
-                          project={project}
-                          onOpenLightbox={(proj, i) => setLightbox({ project: proj, index: i })}
-                        />
-
-                        {/* Category & Period */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                          <span className="text-[11px] font-semibold tracking-wide px-2.5 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">
-                            {project.category}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-400">
-                            <Calendar className="w-3.5 h-3.5 text-slate-500" />
-                            <span>{project.period}</span>
-                          </span>
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
-                          {project.title}
-                        </h3>
-
-                        {/* Ringkasan */}
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                          {project.summary}
+                  <article className="w-full group rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial p-5 sm:p-6 flex flex-col justify-between spring-card">
+                    <div>
+                      <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-paper-50 border border-rule-200">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-ink-500 block mb-0.5">
+                          Peran Saya
+                        </span>
+                        <p className="text-xs sm:text-sm font-semibold text-ink-900 leading-snug">
+                          {project.role}
                         </p>
-
-                        {/* Optional Verified Metrics with Count-Up (#7) */}
-                        {project.metrics && project.metrics.length > 0 && (
-                          <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-navy-950/90 border border-slate-800 mb-5">
-                            {project.metrics.map((metric) => (
-                              <div key={metric.label} className="text-center px-1">
-                                <div className="text-sm sm:text-base font-extrabold text-cyan-400">
-                                  <CountUpNumber
-                                    end={metric.value}
-                                    decimals={metric.decimals ?? 0}
-                                    prefix={metric.prefix}
-                                    suffix={metric.suffix}
-                                  />
-                                </div>
-                                <div className="text-[10px] sm:text-[11px] text-slate-400 leading-tight mt-0.5">
-                                  {metric.label}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
                       </div>
 
-                      {/* Card Footer: Tools & Action Buttons */}
-                      <div className="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {project.tools.map((tool) => (
-                            <span
-                              key={tool}
-                              className="px-2.5 py-1 rounded-md bg-navy-950 border border-slate-800 text-slate-300 font-mono text-[11px]"
-                            >
-                              {tool}
-                            </span>
-                          ))}
-                        </div>
+                      <ProjectMedia
+                        project={project}
+                        onOpenLightbox={(proj, i) => setLightbox({ project: proj, index: i })}
+                        compact
+                      />
 
-                        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
-                          {project.prototypeUrl && (
-                            <a
-                              href={project.prototypeUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-navy-950 bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 shadow-sm shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400 btn-squeeze min-h-[42px]"
-                              aria-label={`Lihat prototipe ${project.title} di tab baru`}
-                            >
-                              <span>Lihat Prototipe</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          )}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span className="text-[11px] font-mono text-studio-600 font-semibold">
+                          {project.indexLabel} · {project.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-mono text-ink-500">
+                          <Calendar className="w-3.5 h-3.5" />
+                          <span>{project.period}</span>
+                        </span>
+                      </div>
 
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500/40 shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400 btn-squeeze min-h-[42px]"
-                              aria-label={`Lihat repositori GitHub ${project.title} di tab baru`}
-                            >
-                              <GitHubIcon className="w-3.5 h-3.5" />
-                              <span>Lihat GitHub</span>
-                              <ExternalLink className="w-3 h-3 text-slate-400" />
-                            </a>
-                          )}
-                        </div>
+                      <h4 className="text-xl font-bold text-ink-900 mb-2.5">
+                        {project.title}
+                      </h4>
+
+                      <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-4">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 border-t border-rule-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {project.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2 py-0.5 rounded bg-paper-50 border border-rule-200 text-ink-700 font-mono text-[11px]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
+                        {project.prototypeUrl && (
+                          <a
+                            href={project.prototypeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[38px]"
+                            aria-label={`Lihat prototipe ${project.title} di tab baru`}
+                          >
+                            <span>Lihat Prototipe</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 transition-colors btn-squeeze min-h-[38px]"
+                            aria-label={`Lihat repositori GitHub ${project.title} di tab baru`}
+                          >
+                            <GitHubIcon className="w-3.5 h-3.5" />
+                            <span>Lihat GitHub</span>
+                            <ExternalLink className="w-3 h-3 text-ink-500" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>
                 </Reveal>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Lightbox Modal with Spring Enter (#12), Exit Animation (#17), and Shimmer (#2) */}
+      {/* Lightbox Modal */}
       {lightbox && (
         <div
-          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-navy-950/90 backdrop-blur-md transition-opacity duration-200 ${
+          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-ink-950/75 backdrop-blur-sm transition-opacity duration-200 ${
             lightboxClosing ? "opacity-0" : "opacity-100"
           }`}
           role="dialog"
@@ -400,40 +498,41 @@ export default function Projects() {
           onClick={closeLightbox}
         >
           <div
-            className={`relative w-full max-w-5xl rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl overflow-hidden ${
+            className={`relative w-full max-w-5xl rounded-2xl bg-white border border-rule-200 shadow-2xl overflow-hidden ${
               lightboxClosing ? "modal-exit" : "modal-enter"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-navy-950 border-b border-slate-800 gap-3">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-paper-50 border-b border-rule-200 gap-3">
               <div className="min-w-0">
-                <span className="text-sm font-bold text-white block truncate">
-                  {lightbox.project.title} — {lightboxImages[lightbox.index]?.label}
+                <span className="text-sm font-bold text-ink-900 block truncate">
+                  {lightbox.project.title}
                 </span>
-                {lightboxImages.length > 1 && (
-                  <span className="text-xs text-slate-400 font-mono">
-                    Layar {lightbox.index + 1} dari {lightboxImages.length}
-                  </span>
-                )}
+                <span className="text-xs text-ink-500 block truncate">
+                  {lightbox.index + 1} / {lightboxImages.length} ·{" "}
+                  {lightboxImages[lightbox.index]?.label}
+                </span>
               </div>
               <button
                 type="button"
                 onClick={closeLightbox}
-                className="p-2 rounded-lg text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors btn-squeeze min-h-[38px] min-w-[38px] flex items-center justify-center shrink-0"
-                aria-label="Tutup pratinjau gambar"
+                className="p-2 rounded-lg text-ink-700 hover:text-ink-900 bg-white border border-rule-200 btn-squeeze min-h-[38px] min-w-[38px] flex items-center justify-center shrink-0"
+                aria-label="Tutup pratinjau"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] max-h-[76dvh] w-full bg-navy-950">
+            <div className="relative h-[58vh] sm:h-[70vh] bg-paper-100 flex items-center justify-center p-3 sm:p-6">
               <ShimmerImage
-                key={lightboxImages[lightbox.index].src}
-                src={lightboxImages[lightbox.index].src}
-                alt={`${lightbox.project.title} - ${lightboxImages[lightbox.index].label}`}
+                key={lightboxImages[lightbox.index]?.src}
+                src={lightboxImages[lightbox.index]?.src || lightbox.project.coverImage}
+                alt={`Tampilan ${lightbox.project.title} - ${
+                  lightboxImages[lightbox.index]?.label || ""
+                }`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-contain"
+                sizes="100vw"
+                className="object-contain p-2 sm:p-4"
               />
 
               {lightboxImages.length > 1 && (
@@ -449,8 +548,8 @@ export default function Projects() {
                             : lightbox.index - 1,
                       })
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-navy-950/85 hover:bg-cyan-400 text-white hover:text-navy-950 border border-slate-700 btn-squeeze min-h-[42px] min-w-[42px] flex items-center justify-center"
-                    aria-label="Gambar sebelumnya"
+                    className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-paper-50 border border-rule-200 text-ink-900 flex items-center justify-center shadow-md btn-squeeze"
+                    aria-label="Layar sebelumnya"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -465,14 +564,33 @@ export default function Projects() {
                             : lightbox.index + 1,
                       })
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-navy-950/85 hover:bg-cyan-400 text-white hover:text-navy-950 border border-slate-700 btn-squeeze min-h-[42px] min-w-[42px] flex items-center justify-center"
-                    aria-label="Gambar berikutnya"
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-paper-50 border border-rule-200 text-ink-900 flex items-center justify-center shadow-md btn-squeeze"
+                    aria-label="Layar berikutnya"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
               )}
             </div>
+
+            {lightboxImages.length > 1 && (
+              <div className="px-4 py-3 bg-paper-50 border-t border-rule-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                {lightboxImages.map((img, i) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setLightbox({ project: lightbox.project, index: i })}
+                    className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors btn-squeeze ${
+                      i === lightbox.index
+                        ? "bg-ink-900 text-white font-semibold"
+                        : "bg-white text-ink-700 hover:text-ink-900 border border-rule-200"
+                    }`}
+                  >
+                    {i + 1}. {img.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

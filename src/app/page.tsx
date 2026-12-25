@@ -14,32 +14,19 @@ export default function Home() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Fixed Sticky Header */}
+    <div className="min-h-screen bg-paper-50 text-ink-900 flex flex-col selection:bg-studio-100 selection:text-studio-700">
       <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-      {/* Main Single-Page Content with Anchor Sections */}
       <main className="flex-1">
-        {/* 1. Beranda (Hero Section) */}
         <Hero onOpenCvModal={() => setIsCvModalOpen(true)} />
-
-        {/* 2. Tentang (About Section) */}
         <About />
-
-        {/* 3. Proyek (Core Projects & Case Studies) */}
         <Projects />
-
-        {/* 4. Pengalaman (Work & Internship Timeline) */}
         <Experience />
-
-        {/* 5. Kontak (Contact CTA Section) */}
         <Contact onOpenCvModal={() => setIsCvModalOpen(true)} />
       </main>
 
-      {/* 6. Kaki Halaman (Footer) */}
       <Footer />
 
-      {/* Interactive CV Modal Viewer */}
       <CVModal
         isOpen={isCvModalOpen}
         onClose={() => setIsCvModalOpen(false)}

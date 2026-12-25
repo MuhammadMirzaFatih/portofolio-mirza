@@ -31,7 +31,7 @@ interface RevealProps {
 }
 
 /**
- * Lightweight scroll-reveal wrapper using IntersectionObserver and spring easing.
+ * Restrained editorial scroll-reveal wrapper using IntersectionObserver.
  */
 export function Reveal({
   children,
@@ -61,7 +61,7 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(node);
@@ -69,10 +69,10 @@ export function Reveal({
   }, [reducedMotion]);
 
   const hiddenClass: Record<RevealVariant, string> = {
-    "fade-up": "opacity-0 translate-y-6",
-    "slide-left": "opacity-0 -translate-x-6",
-    "slide-right": "opacity-0 translate-x-6",
-    "scale-in": "opacity-0 scale-[0.96]",
+    "fade-up": "opacity-0 translate-y-4",
+    "slide-left": "opacity-0 -translate-x-4",
+    "slide-right": "opacity-0 translate-x-4",
+    "scale-in": "opacity-0 scale-[0.98]",
   };
 
   return (
@@ -82,7 +82,7 @@ export function Reveal({
         transitionDelay: visible && !reducedMotion ? `${delay}ms` : "0ms",
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-all duration-700 will-change-transform ${
+      className={`transition-all duration-500 will-change-transform ${
         visible || reducedMotion
           ? "opacity-100 translate-x-0 translate-y-0 scale-100"
           : hiddenClass[variant]
@@ -112,7 +112,7 @@ export function CountUpNumber({
   prefix = "",
   suffix = "",
   locale = "id-ID",
-  duration = 950,
+  duration = 850,
   className = "",
 }: CountUpNumberProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -195,7 +195,7 @@ interface SlidingTabsProps<T extends string> {
 }
 
 /**
- * Filter tab group with a spring-eased sliding active background pill.
+ * Editorial filter tab group with a smooth sliding active background pill.
  */
 export function SlidingTabs<T extends string>({
   tabs,
@@ -206,7 +206,7 @@ export function SlidingTabs<T extends string>({
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [indicator, setIndicator] = useState<{ left: number; width: number }>({
-    left: 6,
+    left: 4,
     width: 0,
   });
 
@@ -244,16 +244,16 @@ export function SlidingTabs<T extends string>({
         ref={containerRef}
         role="tablist"
         aria-label={ariaLabel}
-        className="relative inline-flex items-center gap-1 p-1 sm:p-1.5 rounded-2xl bg-navy-900/90 border border-slate-800 shadow-lg mx-auto"
+        className="relative inline-flex items-center gap-1 p-1 sm:p-1.5 rounded-xl bg-paper-100 border border-rule-200 mx-auto"
       >
         <span
           aria-hidden="true"
           style={{
-            transform: `translateX(${indicator.left - 6}px)`,
+            transform: `translateX(${indicator.left - 4}px)`,
             width: `${indicator.width}px`,
             transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
           }}
-          className="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 left-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 shadow-cyan-glow transition-all duration-300 pointer-events-none"
+          className="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 left-1 rounded-lg bg-ink-900 shadow-sm transition-all duration-300 pointer-events-none"
         />
 
         {tabs.map((tab) => {
@@ -268,19 +268,17 @@ export function SlidingTabs<T extends string>({
               type="button"
               aria-selected={isActive}
               onClick={() => onChange(tab.id)}
-              className={`relative z-10 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 btn-squeeze min-h-[38px] sm:min-h-[40px] flex items-center gap-1 sm:gap-1.5 ${
-                isActive
-                  ? "text-navy-950 font-bold"
-                  : "text-slate-300 hover:text-white"
+              className={`relative z-10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors duration-200 btn-squeeze min-h-[36px] sm:min-h-[38px] flex items-center gap-1.5 ${
+                isActive ? "text-white" : "text-ink-700 hover:text-ink-900"
               }`}
             >
               <span>{tab.label}</span>
               {typeof tab.count === "number" && (
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                     isActive
-                      ? "bg-navy-950/15 text-navy-950"
-                      : "bg-slate-800 text-slate-400"
+                      ? "bg-white/15 text-white"
+                      : "bg-white text-ink-500 border border-rule-200"
                   }`}
                 >
                   {tab.count}
@@ -336,16 +334,16 @@ export function useFlipGrid(triggerKey: string) {
           el.style.transition = "none";
           el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
           void el.offsetHeight;
-          el.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+          el.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
           el.style.transform = "translate3d(0, 0, 0)";
         }
       } else {
         el.style.transition = "none";
         el.style.opacity = "0";
-        el.style.transform = "scale(0.96) translateY(10px)";
+        el.style.transform = "scale(0.97) translateY(8px)";
         void el.offsetHeight;
         el.style.transition =
-          "opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+          "opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1)";
         el.style.opacity = "1";
         el.style.transform = "scale(1) translateY(0)";
       }
@@ -356,7 +354,7 @@ export function useFlipGrid(triggerKey: string) {
 }
 
 /**
- * Next.js Image wrapper with loading shimmer skeleton until loaded.
+ * Next.js Image wrapper with light paper shimmer skeleton until loaded.
  */
 export function ShimmerImage({
   className = "",
@@ -371,9 +369,9 @@ export function ShimmerImage({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-navy-900 overflow-hidden"
+          className="absolute inset-0 bg-paper-100 overflow-hidden"
         >
-          <div className="w-full h-full animate-shimmer bg-gradient-to-r from-navy-900 via-slate-800/70 to-navy-900 bg-[length:200%_100%]" />
+          <div className="w-full h-full animate-shimmer bg-gradient-to-r from-paper-100 via-white/80 to-paper-100 bg-[length:200%_100%]" />
         </div>
       )}
       <Image
@@ -390,4 +388,3 @@ export function ShimmerImage({
     </>
   );
 }
-

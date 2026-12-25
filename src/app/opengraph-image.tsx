@@ -1,56 +1,69 @@
 import { ImageResponse } from "next/og";
 
-export const alt =
-  "Muhammad Mirza Fatih - Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5";
+export const runtime = "edge";
+
+export const alt = "Portofolio Muhammad Mirza Fatih — UI/UX Designer";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          width: "100%",
           height: "100%",
+          width: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#060911",
-          backgroundImage:
-            "radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.18), transparent 45%), radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.18), transparent 45%)",
-          padding: "56px 64px",
-          color: "#F8FAFC",
+          backgroundColor: "#FAF9F6",
+          padding: "64px 72px",
+          color: "#111318",
           fontFamily: "sans-serif",
+          border: "1px solid #E4E3DD",
         }}
       >
-        {/* Top Row: Portfolio Tag + Status */}
+        {/* Top Row */}
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             width: "100%",
+            paddingBottom: "24px",
+            borderBottom: "1px solid #E4E3DD",
           }}
         >
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "10px",
-              padding: "8px 18px",
-              borderRadius: "9999px",
-              backgroundColor: "rgba(34, 211, 238, 0.14)",
-              border: "1px solid rgba(34, 211, 238, 0.4)",
-              color: "#67E8F9",
+              gap: "12px",
               fontSize: "18px",
               fontWeight: 700,
+              color: "#111318",
               letterSpacing: "0.5px",
             }}
           >
-            <span>UI/UX Design Portfolio</span>
+            <div
+              style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "8px",
+                backgroundColor: "#111318",
+                color: "#FAF9F6",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 800,
+              }}
+            >
+              M
+            </div>
+            <span>UI/UX DESIGN PORTFOLIO</span>
           </div>
 
           <div
@@ -60,40 +73,41 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "8px 18px",
               borderRadius: "9999px",
-              backgroundColor: "rgba(16, 185, 129, 0.14)",
-              border: "1px solid rgba(16, 185, 129, 0.4)",
-              color: "#6EE7B7",
-              fontSize: "18px",
+              backgroundColor: "#ECFDF5",
+              border: "1px solid #A7F3D0",
+              color: "#065F46",
+              fontSize: "17px",
               fontWeight: 600,
             }}
           >
             <div
               style={{
-                width: "10px",
-                height: "10px",
+                width: "9px",
+                height: "9px",
                 borderRadius: "9999px",
-                backgroundColor: "#10B981",
+                backgroundColor: "#059669",
               }}
             />
-            <span>Open for UI/UX Design Internship</span>
+            <span>Terbuka untuk Magang UI/UX Design</span>
           </div>
         </div>
 
-        {/* Center Main Content */}
+        {/* Center Editorial Content */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "18px",
+            gap: "16px",
+            marginTop: "12px",
+            marginBottom: "12px",
           }}
         >
           <div
             style={{
-              fontSize: "64px",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              letterSpacing: "-1.5px",
-              lineHeight: 1.1,
+              fontSize: "24px",
+              fontWeight: 700,
+              color: "#2563EB",
+              letterSpacing: "-0.3px",
             }}
           >
             Muhammad Mirza Fatih
@@ -101,87 +115,51 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              fontSize: "30px",
-              fontWeight: 700,
-              color: "#22D3EE",
-              lineHeight: 1.3,
+              fontSize: "62px",
+              fontWeight: 800,
+              letterSpacing: "-2px",
+              lineHeight: 1.06,
+              color: "#111318",
             }}
           >
-            Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5
+            Merancang antarmuka produk yang jelas, teruji, &amp; manusiawi.
           </div>
 
           <div
             style={{
-              fontSize: "23px",
-              color: "#CBD5E1",
+              fontSize: "24px",
+              color: "#3F4451",
               lineHeight: 1.45,
-              maxWidth: "960px",
+              maxWidth: "980px",
+              fontWeight: 400,
             }}
           >
-            Merancang antarmuka web dan mobile multi-peran, alur pengguna, wireframe, dan prototipe interaktif di Figma.
+            Studi kasus SkillSwap (Finalis Gayatama 5), EduTrack.id, dan PlusFood — lengkap dengan riset, alur multi-peran, dan prototipe Figma.
           </div>
         </div>
 
-        {/* Bottom Row: Highlights & Domain */}
+        {/* Bottom Metadata Bar */}
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
-            width: "100%",
-            paddingTop: "24px",
-            borderTop: "1px solid rgba(148, 163, 184, 0.2)",
+            justifyContent: "space-between",
+            paddingTop: "22px",
+            borderTop: "1px solid #E4E3DD",
+            fontSize: "18px",
+            color: "#3F4451",
+            fontWeight: 600,
           }}
         >
-          <div style={{ display: "flex", gap: "14px" }}>
-            <div
-              style={{
-                padding: "10px 18px",
-                borderRadius: "12px",
-                backgroundColor: "#0F172A",
-                border: "1px solid #1E293B",
-                color: "#E2E8F0",
-                fontSize: "18px",
-                fontWeight: 600,
-              }}
-            >
-              S1 Sistem Informasi UNESA
-            </div>
-            <div
-              style={{
-                padding: "10px 18px",
-                borderRadius: "12px",
-                backgroundColor: "#0F172A",
-                border: "1px solid #1E293B",
-                color: "#E2E8F0",
-                fontSize: "18px",
-                fontWeight: 600,
-              }}
-            >
-              Figma &amp; Prototyping
-            </div>
-            <div
-              style={{
-                padding: "10px 18px",
-                borderRadius: "12px",
-                backgroundColor: "#0F172A",
-                border: "1px solid #1E293B",
-                color: "#E2E8F0",
-                fontSize: "18px",
-                fontWeight: 600,
-              }}
-            >
-              7 Proyek Pilihan
-            </div>
+          <div style={{ display: "flex", gap: "24px" }}>
+            <span>S1 Sistem Informasi UNESA</span>
+            <span>·</span>
+            <span>Figma &amp; UX Research</span>
+            <span>·</span>
+            <span>Front-End Support</span>
           </div>
 
-          <div
-            style={{
-              fontSize: "18px",
-              color: "#94A3B8",
-              fontWeight: 600,
-            }}
-          >
+          <div style={{ color: "#2563EB", fontWeight: 700 }}>
             portofolio-muhammad.vercel.app
           </div>
         </div>

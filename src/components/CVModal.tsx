@@ -1,19 +1,17 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   X,
   Download,
-  FileText,
-  Mail,
-  MapPin,
   GraduationCap,
   Briefcase,
-  Layers,
   Award,
-  Sparkles,
+  Mail,
+  MapPin,
   Phone,
-  Globe
+  Globe,
+  Layers,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/Icons";
 import { experiencesData, certificationsData } from "@/data/experience";
@@ -25,20 +23,22 @@ interface CVModalProps {
 }
 
 export default function CVModal({ isOpen, onClose }: CVModalProps) {
-  const [isClosing, setIsClosing] = useState(false);
+  const [closing, setClosing] = useState(false);
 
-  const handleClose = useCallback(() => {
-    if (isClosing) return;
-    setIsClosing(true);
+  const handleClose = () => {
+    if (closing) return;
+    setClosing(true);
     setTimeout(() => {
-      setIsClosing(false);
+      setClosing(false);
       onClose();
-    }, 180);
-  }, [isClosing, onClose]);
+    }, 160);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") {
+        handleClose();
+      }
     };
 
     if (isOpen) {
@@ -50,14 +50,14 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, handleClose]);
+  });
 
   if (!isOpen) return null;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-navy-950/85 backdrop-blur-md overflow-y-auto transition-opacity duration-200 ${
-        isClosing ? "opacity-0" : "opacity-100"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-ink-950/60 backdrop-blur-sm transition-opacity duration-200 ${
+        closing ? "opacity-0" : "opacity-100"
       }`}
       role="dialog"
       aria-modal="true"
@@ -65,108 +65,110 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
       onClick={handleClose}
     >
       <div
-        className={`relative w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl overflow-hidden my-auto ${
-          isClosing ? "modal-exit" : "modal-enter"
+        className={`relative w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-2xl bg-white border border-rule-200 shadow-2xl overflow-hidden ${
+          closing ? "modal-exit" : "modal-enter"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-navy-950/90 border-b border-slate-800 shrink-0 gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <FileText className="w-4 h-4 text-cyan-400 shrink-0" />
-            <h2 id="cv-modal-title" className="text-xs sm:text-sm font-bold text-white truncate">
+        {/* Modal Header */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-paper-50 border-b border-rule-200 shrink-0 gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-studio-600 shrink-0" />
+            <h2 id="cv-modal-title" className="text-sm font-bold text-ink-900 truncate">
               Curriculum Vitae — Muhammad Mirza Fatih
             </h2>
           </div>
+
           <div className="flex items-center gap-2 shrink-0">
             <a
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-colors btn-squeeze min-h-[34px]"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[38px]"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">Unduh PDF</span>
+              <span className="hidden sm:inline">Unduh PDF</span>
+              <span className="sm:hidden">PDF</span>
             </a>
+
             <button
               type="button"
               onClick={handleClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors btn-squeeze min-h-[34px] min-w-[34px] flex items-center justify-center"
-              aria-label="Tutup jendela CV"
+              className="p-2 rounded-lg text-ink-700 hover:text-ink-900 bg-white border border-rule-200 transition-colors btn-squeeze min-h-[38px] min-w-[38px] flex items-center justify-center"
+              aria-label="Tutup Pratinjau CV"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Scrollable CV Document View */}
-        <div className="overflow-y-auto p-5 sm:p-8 space-y-6 text-slate-300 text-xs sm:text-sm">
-          {/* Header of Resume */}
-          <div className="border-b border-slate-800 pb-6 text-center sm:text-left">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+        {/* Scrollable CV Body */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-7 text-ink-700 text-sm">
+          {/* Header Block */}
+          <div className="border-b border-rule-200 pb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight mb-1">
               Muhammad Mirza Fatih
             </h1>
-            <p className="text-cyan-400 font-semibold text-sm sm:text-base mb-3">
+            <p className="text-studio-600 font-semibold text-sm sm:text-base mb-4">
               Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5
             </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-xs text-slate-400">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-500">
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-slate-500" /> Sidoarjo, Jawa Timur, Indonesia
+                <MapPin className="w-3.5 h-3.5" /> Sidoarjo, Jawa Timur
               </span>
               <a
                 href="mailto:fatihmirza50@gmail.com"
-                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+                className="flex items-center gap-1 hover:text-studio-600 transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-slate-500" /> fatihmirza50@gmail.com
+                <Mail className="w-3.5 h-3.5" /> fatihmirza50@gmail.com
               </a>
               <a
                 href="https://wa.me/6282332451097"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 hover:text-emerald-400 transition-colors underline decoration-slate-600 underline-offset-2"
+                className="flex items-center gap-1 hover:text-studio-600 transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-slate-500" /> 0823-3245-1097 (WhatsApp)
+                <Phone className="w-3.5 h-3.5" /> 0823-3245-1097
               </a>
               <a
                 href="https://www.linkedin.com/in/muhammadmirzafatih/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+                className="flex items-center gap-1 hover:text-studio-600 transition-colors underline decoration-rule-300 underline-offset-2"
               >
-                <LinkedInIcon className="w-3.5 h-3.5 text-slate-500" /> linkedin.com/in/muhammadmirzafatih
+                <LinkedInIcon className="w-3.5 h-3.5" /> linkedin.com/in/muhammadmirzafatih
               </a>
               <a
                 href="https://portofolio-muhammad.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 hover:text-cyan-400 transition-colors underline decoration-slate-600 underline-offset-2"
+                className="flex items-center gap-1 hover:text-studio-600 transition-colors underline decoration-rule-300 underline-offset-2"
               >
-                <Globe className="w-3.5 h-3.5 text-slate-500" /> portofolio-muhammad.vercel.app
+                <Globe className="w-3.5 h-3.5" /> portofolio-muhammad.vercel.app
               </a>
             </div>
           </div>
 
           {/* Ringkasan */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Ringkasan</span>
+            <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-bold mb-2">
+              Ringkasan
             </h3>
-            <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
-              Mahasiswa Sistem Informasi Universitas Negeri Surabaya dan finalis International UI/UX Competition (Gayatama 5) yang mencari magang UI/UX Design. Berpengalaman merancang antarmuka web dan mobile multi-peran, alur pengguna, wireframe, dan prototipe interaktif di Figma, dengan latar belakang pendukung di implementasi front-end dan analitik pemasaran digital.
+            <p className="text-ink-700 leading-relaxed text-xs sm:text-sm">
+              Mahasiswa Sistem Informasi Universitas Negeri Surabaya dan finalis International UI/UX Competition (Gayatama 5) yang mencari magang UI/UX Design. Berpengalaman merancang antarmuka web dan mobile multi-peran, alur pengguna, wireframe, dan prototipe interaktif di Figma, dengan latar belakang pendukung di implementasi front-end dan analitik pemasaran digital. Terbiasa bekerja dalam tim dan memiliki dasar analisis sistem yang kuat.
             </p>
           </div>
 
-          {/* Pendidikan (No IPK) */}
+          {/* Pendidikan */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-bold mb-3 flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Pendidikan</span>
             </h3>
-            <div className="p-3.5 rounded-xl bg-navy-950 border border-slate-800">
-              <h4 className="font-bold text-white text-sm mb-1">
+            <div className="p-4 rounded-xl bg-paper-50 border border-rule-200">
+              <h4 className="font-bold text-ink-900 text-sm mb-0.5">
                 Universitas Negeri Surabaya (UNESA)
               </h4>
-              <p className="text-cyan-400 text-xs font-semibold">
+              <p className="text-studio-600 text-xs font-semibold">
                 Sarjana (S1) Sistem Informasi
               </p>
             </div>
@@ -174,20 +176,20 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
 
           {/* Pengalaman */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-bold mb-3 flex items-center gap-1.5">
               <Briefcase className="w-3.5 h-3.5" />
               <span>Pengalaman</span>
             </h3>
             <div className="space-y-3">
               {experiencesData.map((exp) => (
-                <div key={exp.id} className="p-3.5 rounded-xl bg-navy-950 border border-slate-800">
+                <div key={exp.id} className="p-4 rounded-xl bg-paper-50 border border-rule-200">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-                    <h4 className="font-bold text-white text-sm">
+                    <h4 className="font-bold text-ink-900 text-sm">
                       {exp.role} — {exp.company}
                     </h4>
-                    <span className="text-xs font-mono text-slate-400">{exp.period}</span>
+                    <span className="text-xs font-mono text-ink-500">{exp.period}</span>
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 mt-2">
+                  <ul className="list-disc list-inside space-y-1 text-xs text-ink-700 mt-2">
                     {exp.highlights.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -199,16 +201,18 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
 
           {/* Proyek */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-bold mb-3 flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
               <span>Proyek</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {projectsData.map((proj) => (
-                <div key={proj.id} className="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                  <span className="font-bold text-white block">{proj.title}</span>
-                  <span className="text-cyan-400 block text-[11px] mb-1">{proj.period}</span>
-                  <span className="text-slate-400 block text-[11px]">{proj.role}</span>
+                <div key={proj.id} className="p-3.5 rounded-xl bg-paper-50 border border-rule-200">
+                  <span className="font-bold text-ink-900 block">{proj.title}</span>
+                  <span className="text-studio-600 block text-[11px] font-medium mb-1">
+                    {proj.period}
+                  </span>
+                  <span className="text-ink-500 block text-[11px]">{proj.role}</span>
                 </div>
               ))}
             </div>
@@ -216,7 +220,7 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
 
           {/* Keahlian & Sertifikasi */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-bold mb-2 flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
               <span>Keahlian &amp; Sertifikasi</span>
             </h3>
@@ -229,6 +233,7 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
                 "User Flow",
                 "Information Architecture",
                 "Design System",
+                "Design Thinking",
                 "Figma",
                 "FigJam",
                 "Canva",
@@ -252,17 +257,18 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               ].map((skill) => (
                 <span
                   key={skill}
-                  className="px-2.5 py-1 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60 font-mono text-[11px]"
+                  className="px-2.5 py-1 rounded-md bg-paper-50 text-ink-700 border border-rule-200 font-mono text-[11px]"
                 >
                   {skill}
                 </span>
               ))}
             </div>
 
-            <ul className="space-y-1.5 text-xs text-slate-300">
+            <ul className="space-y-1.5 text-xs text-ink-700">
               {certificationsData.map((cert) => (
                 <li key={cert.id}>
-                  • <span className="text-white font-medium">{cert.title}</span> — {cert.issuer} ({cert.period})
+                  • <span className="text-ink-900 font-medium">{cert.title}</span> — {cert.issuer} (
+                  {cert.period})
                 </li>
               ))}
             </ul>
@@ -270,25 +276,25 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
         </div>
 
         {/* Modal Bottom Actions */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-navy-950 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
-          <span className="text-xs text-slate-400 truncate hidden sm:inline">
+        <div className="px-4 sm:px-6 py-3.5 bg-paper-50 border-t border-rule-200 flex items-center justify-between gap-2 shrink-0">
+          <span className="text-xs text-ink-500 truncate hidden sm:inline">
             CV_Muhammad_Mirza_Fatih.pdf
           </span>
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 transition-colors btn-squeeze min-h-[38px]"
+              className="px-4 py-2 rounded-lg text-xs font-medium text-ink-700 hover:text-ink-900 bg-white border border-rule-200 btn-squeeze min-h-[38px]"
             >
               Tutup
             </button>
             <a
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-navy-950 bg-cyan-400 hover:bg-cyan-300 transition-colors shadow-cyan-glow btn-squeeze min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[38px]"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Unduh Berkas (.PDF)</span>
+              <span>Unduh Versi PDF</span>
             </a>
           </div>
         </div>
