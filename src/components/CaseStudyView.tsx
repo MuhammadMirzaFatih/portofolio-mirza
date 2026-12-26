@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon } from "@/components/Icons";
 import { CaseStudyData, caseStudiesData, CaseStudySlug } from "@/data/caseStudies";
-import { ShimmerImage } from "@/components/MotionPrimitives";
+import { GrowBar, Reveal, ShimmerImage } from "@/components/MotionPrimitives";
 
 interface CaseStudyViewProps {
   study: CaseStudyData;
@@ -117,23 +117,25 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
       {/* Main Content */}
       <main className="flex-1 py-10 sm:py-16">
         <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
-          {/* Editorial Hero Header */}
+          {/* Editorial Hero Header (#8 Load-in Sequence) */}
           <section className="border-b border-rule-200 pb-10 sm:pb-12">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-studio-600 font-semibold mb-4">
+            <div className="load-seq flex flex-wrap items-center gap-2.5 text-xs font-mono text-studio-600 font-semibold mb-4" style={{ animationDelay: "0ms" }}>
               <span>STUDI KASUS {study.indexNumber}</span>
               <span className="text-rule-300">/</span>
               <span className="text-ink-700">{study.contextBadge}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight mb-4">
-              {study.title}
-            </h1>
-            <p className="text-base sm:text-xl text-ink-700 leading-relaxed max-w-3xl mb-8">
-              {study.subtitle}
-            </p>
+            <div className="load-seq" style={{ animationDelay: "60ms" }}>
+              <h1 className="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight mb-4">
+                {study.title}
+              </h1>
+              <p className="text-base sm:text-xl text-ink-700 leading-relaxed max-w-3xl mb-8">
+                {study.subtitle}
+              </p>
+            </div>
 
-            {/* Metadata Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            {/* Metadata Cards (#10 Bento Build) */}
+            <div className="load-seq grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8" style={{ animationDelay: "130ms" }}>
               <div className="p-4 rounded-xl bg-white border border-rule-200 shadow-editorial">
                 <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-ink-500 mb-1.5">
                   <UserCheck className="w-3.5 h-3.5 text-studio-600" />
@@ -175,10 +177,11 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
               </div>
             </div>
 
-            {/* Lead Cover Screenshot */}
+            {/* Lead Cover Screenshot (#5 Dashboard Rise) */}
             <div
               onClick={() => setLightboxIndex(0)}
-              className="group relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-paper-100 border border-rule-200 shadow-editorial cursor-pointer"
+              style={{ animationDelay: "200ms" }}
+              className="dashboard-rise group relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-paper-100 border border-rule-200 shadow-editorial hover:shadow-editorial-hover cursor-pointer transition-shadow"
               title="Klik untuk memperbesar tampilan"
             >
               <ShimmerImage
@@ -200,58 +203,73 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
             </div>
           </section>
 
-          {/* Optional Metrics (PlusFood) */}
+          {/* Optional Metrics (PlusFood) with #10 Bento + #11 Chart Grow */}
           {study.metrics && study.metrics.length > 0 && (
             <section>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {study.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial"
-                  >
-                    <div className="text-2xl sm:text-3xl font-extrabold text-studio-600 mb-1">
-                      {m.value}
-                    </div>
-                    <div className="text-sm font-bold text-ink-900 mb-1">
-                      {m.label}
-                    </div>
-                    <p className="text-xs text-ink-500 leading-relaxed">{m.detail}</p>
-                  </div>
-                ))}
+                {study.metrics.map((m, idx) => {
+                  const pct = m.value.includes("100")
+                    ? 100
+                    : m.value.includes("6,0")
+                    ? (6.0 / 7) * 100
+                    : 95;
+                  return (
+                    <Reveal key={m.label} variant="bento" delay={idx * 70} className="h-full">
+                      <div className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial flex flex-col justify-between gap-4">
+                        <div>
+                          <div className="text-2xl sm:text-3xl font-extrabold text-studio-600 mb-1">
+                            {m.value}
+                          </div>
+                          <div className="text-sm font-bold text-ink-900 mb-1">
+                            {m.label}
+                          </div>
+                          <p className="text-xs text-ink-500 leading-relaxed">{m.detail}</p>
+                        </div>
+                        <GrowBar
+                          percent={pct}
+                          delay={idx * 100}
+                          heightClassName="h-1.5"
+                          barClassName="bg-studio-600"
+                        />
+                      </div>
+                    </Reveal>
+                  );
+                })}
               </div>
             </section>
           )}
 
-          {/* Overview & Problem */}
+          {/* Overview & Problem (#10 Bento Build) */}
           <section className="space-y-6">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
-                01 / Latar Belakang &amp; Masalah
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight mb-3">
-                {study.problemTitle}
-              </h2>
-              <p className="text-sm sm:text-base text-ink-700 leading-relaxed max-w-3xl">
-                {study.overview}
-              </p>
-            </div>
+            <Reveal variant="fade-up">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
+                  01 / Latar Belakang &amp; Masalah
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight mb-3">
+                  {study.problemTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-ink-700 leading-relaxed max-w-3xl">
+                  {study.overview}
+                </p>
+              </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {study.problemPoints.map((pt, i) => (
-                <div
-                  key={pt.heading}
-                  className="p-5 rounded-2xl bg-white border border-rule-200 shadow-editorial"
-                >
-                  <span className="text-xs font-mono text-ink-400 block mb-2">
-                    0{i + 1}
-                  </span>
-                  <h3 className="text-sm sm:text-base font-bold text-ink-900 mb-2">
-                    {pt.heading}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-                    {pt.description}
-                  </p>
-                </div>
+                <Reveal key={pt.heading} variant="bento" delay={i * 75} className="h-full">
+                  <div className="h-full p-5 rounded-2xl bg-white border border-rule-200 shadow-editorial">
+                    <span className="text-xs font-mono text-ink-400 block mb-2">
+                      0{i + 1}
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-ink-900 mb-2">
+                      {pt.heading}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                      {pt.description}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -303,29 +321,28 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
                   study.roleArchitecture.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
                 } gap-4`}
               >
-                {study.roleArchitecture.map((blk) => (
-                  <div
-                    key={blk.role}
-                    className="p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial"
-                  >
-                    <h3 className="text-base font-bold text-ink-900 mb-1.5">
-                      {blk.role}
-                    </h3>
-                    <p className="text-xs text-ink-500 leading-relaxed mb-4 pb-3 border-b border-rule-200">
-                      {blk.focus}
-                    </p>
-                    <ul className="space-y-2">
-                      {blk.capabilities.map((cap) => (
-                        <li
-                          key={cap}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-ink-700"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-studio-600 shrink-0 mt-0.5" />
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                {study.roleArchitecture.map((blk, idx) => (
+                  <Reveal key={blk.role} variant="bento" delay={idx * 75} className="h-full">
+                    <div className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
+                      <h3 className="text-base font-bold text-ink-900 mb-1.5">
+                        {blk.role}
+                      </h3>
+                      <p className="text-xs text-ink-500 leading-relaxed mb-4 pb-3 border-b border-rule-200">
+                        {blk.focus}
+                      </p>
+                      <ul className="space-y-2">
+                        {blk.capabilities.map((cap) => (
+                          <li
+                            key={cap}
+                            className="flex items-start gap-2 text-xs sm:text-sm text-ink-700"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-studio-600 shrink-0 mt-0.5" />
+                            <span>{cap}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </section>
@@ -343,21 +360,20 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {study.flowSteps.map((step) => (
-                <div
-                  key={step.step}
-                  className="p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial"
-                >
-                  <span className="inline-block px-2 py-0.5 rounded bg-paper-100 border border-rule-200 text-xs font-mono font-semibold text-studio-600 mb-3">
-                    STEP {step.step}
-                  </span>
-                  <h3 className="text-base font-bold text-ink-900 mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-                    {step.detail}
-                  </p>
-                </div>
+              {study.flowSteps.map((step, idx) => (
+                <Reveal key={step.step} variant="bento" delay={idx * 70} className="h-full">
+                  <div className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
+                    <span className="inline-block px-2 py-0.5 rounded bg-paper-100 border border-rule-200 text-xs font-mono font-semibold text-studio-600 mb-3">
+                      STEP {step.step}
+                    </span>
+                    <h3 className="text-base font-bold text-ink-900 mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                      {step.detail}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -420,36 +436,51 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
               </div>
 
               {study.qualityAudit && (
-                <div className="p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
-                  <h3 className="text-base sm:text-lg font-bold text-ink-900 mb-2">
-                    {study.qualityAudit.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-5">
-                    {study.qualityAudit.summary}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {study.qualityAudit.scores.map((s) => (
-                      <div
-                        key={s.metric}
-                        className="p-3.5 rounded-xl bg-paper-50 border border-rule-200 text-center"
-                      >
-                        <div className="text-[11px] text-ink-500 mb-1">{s.metric}</div>
-                        <div className="text-sm sm:text-base font-extrabold text-ink-900">
-                          {s.before === s.after ? (
-                            <span className="text-emerald-700">{s.after}</span>
-                          ) : (
-                            <>
-                              <span className="text-ink-400 line-through font-normal mr-1.5">
-                                {s.before}
-                              </span>
-                              <span className="text-emerald-700">→ {s.after}</span>
-                            </>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+                <Reveal variant="fade-up">
+                  <div className="p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
+                    <h3 className="text-base sm:text-lg font-bold text-ink-900 mb-2">
+                      {study.qualityAudit.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-5">
+                      {study.qualityAudit.summary}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {study.qualityAudit.scores.map((s, sIdx) => {
+                        const beforeNum = Number(s.before);
+                        const afterNum = Number(s.after);
+                        return (
+                          <div
+                            key={s.metric}
+                            className="p-3.5 rounded-xl bg-paper-50 border border-rule-200 flex flex-col justify-between gap-2.5"
+                          >
+                            <div className="flex items-center justify-between gap-2 sm:block sm:text-center">
+                              <div className="text-[11px] text-ink-500 sm:mb-1">{s.metric}</div>
+                              <div className="text-sm sm:text-base font-extrabold text-ink-900">
+                                {s.before === s.after ? (
+                                  <span className="text-emerald-700">{s.after}</span>
+                                ) : (
+                                  <>
+                                    <span className="text-ink-400 line-through font-normal mr-1.5">
+                                      {s.before}
+                                    </span>
+                                    <span className="text-emerald-700">→ {s.after}</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            <GrowBar
+                              percent={afterNum}
+                              beforePercent={s.before !== s.after ? beforeNum : undefined}
+                              delay={sIdx * 90}
+                              heightClassName="h-1.5"
+                              barClassName="bg-emerald-600"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               )}
             </section>
           )}

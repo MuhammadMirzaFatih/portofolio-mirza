@@ -57,8 +57,8 @@ export default function About() {
 
         {/* Top Grid: Clean Editorial Photo Frame + Bio & Education */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start mb-16">
-          {/* Clean Editorial Portrait Frame (No fake Figma window UI) */}
-          <Reveal variant="fade-up" className="md:col-span-5">
+          {/* Clean Editorial Portrait Frame (#4 Split Screen Slide-in Left) */}
+          <Reveal variant="split-left" className="md:col-span-5">
             <div className="max-w-sm mx-auto md:mx-0">
               <div className="rounded-2xl bg-white border border-rule-200 p-3 shadow-editorial spring-card">
                 <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-paper-100">
@@ -87,8 +87,8 @@ export default function About() {
             </div>
           </Reveal>
 
-          {/* Bio + Education */}
-          <Reveal variant="fade-up" delay={80} className="md:col-span-7 space-y-6">
+          {/* Bio + Education (#4 Split Screen Slide-in Right) */}
+          <Reveal variant="split-right" delay={80} className="md:col-span-7 space-y-6">
             <div className="p-6 sm:p-8 rounded-2xl bg-white border border-rule-200 shadow-editorial">
               <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-semibold mb-3">
                 Profil Singkat
@@ -145,8 +145,8 @@ export default function About() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Skill 1 */}
-            <Reveal variant="fade-up" delay={0} className="h-full">
+            {/* Skill 1 (#10 Bento Build) */}
+            <Reveal variant="bento" delay={0} className="h-full">
               <div className="h-full p-6 rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial spring-card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-rule-200">
@@ -173,8 +173,8 @@ export default function About() {
               </div>
             </Reveal>
 
-            {/* Skill 2 */}
-            <Reveal variant="fade-up" delay={70} className="h-full">
+            {/* Skill 2 (#10 Bento Build) */}
+            <Reveal variant="bento" delay={85} className="h-full">
               <div className="h-full p-6 rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial spring-card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-rule-200">
@@ -206,8 +206,8 @@ export default function About() {
               </div>
             </Reveal>
 
-            {/* Skill 3 */}
-            <Reveal variant="fade-up" delay={140} className="h-full">
+            {/* Skill 3 (#10 Bento Build) */}
+            <Reveal variant="bento" delay={170} className="h-full">
               <div className="h-full p-6 rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial spring-card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-rule-200">

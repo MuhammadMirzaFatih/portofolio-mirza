@@ -13,6 +13,7 @@ import {
 import { experiencesData, certificationsData } from "@/data/experience";
 import {
   CountUpNumber,
+  GrowBar,
   Reveal,
   SlidingTabOption,
   SlidingTabs,
@@ -116,29 +117,47 @@ export default function Experience() {
                     {exp.description}
                   </p>
 
-                  {/* Metrics */}
+                  {/* Metrics (#10 Bento + #11 Chart Grow on ratio metrics) */}
                   {exp.metrics && exp.metrics.length > 0 && (
                     <div
                       className={`grid grid-cols-1 ${
                         exp.metrics.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
                       } gap-2.5 mb-5`}
                     >
-                      {exp.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="px-3.5 py-2.5 rounded-xl bg-paper-50 border border-rule-200 flex sm:flex-col items-center sm:items-start justify-between gap-2"
-                        >
-                          <span className="text-base sm:text-lg font-extrabold text-ink-900">
-                            <CountUpNumber
-                              end={m.value}
-                              decimals={m.decimals ?? 0}
-                              prefix={m.prefix}
-                              suffix={m.suffix}
-                            />
-                          </span>
-                          <span className="text-[11px] text-ink-500">{m.label}</span>
-                        </div>
-                      ))}
+                      {exp.metrics.map((m, mIdx) => {
+                        const growRatio =
+                          m.suffix === "%" && m.value <= 100
+                            ? m.value
+                            : m.suffix?.includes("/ 7")
+                            ? (m.value / 7) * 100
+                            : null;
+                        return (
+                          <div
+                            key={m.label}
+                            className="px-3.5 py-2.5 rounded-xl bg-paper-50 border border-rule-200 flex flex-col justify-between gap-1.5"
+                          >
+                            <div className="flex sm:flex-col items-center sm:items-start justify-between gap-2 w-full">
+                              <span className="text-base sm:text-lg font-extrabold text-ink-900">
+                                <CountUpNumber
+                                  end={m.value}
+                                  decimals={m.decimals ?? 0}
+                                  prefix={m.prefix}
+                                  suffix={m.suffix}
+                                />
+                              </span>
+                              <span className="text-[11px] text-ink-500">{m.label}</span>
+                            </div>
+                            {growRatio !== null && (
+                              <GrowBar
+                                percent={growRatio}
+                                delay={mIdx * 90}
+                                heightClassName="h-1"
+                                barClassName="bg-studio-600"
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
 
@@ -195,7 +214,7 @@ export default function Experience() {
             {visibleCerts.map((cert, idx) => (
               <div key={cert.id} ref={registerItem(cert.id)} className="flex">
                 <Reveal
-                  variant="fade-up"
+                  variant="bento"
                   delay={Math.min(idx * 45, 220)}
                   className="w-full flex"
                 >

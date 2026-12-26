@@ -3,7 +3,6 @@
 import React from "react";
 import { ArrowRight, ArrowDown, Download, Mail } from "lucide-react";
 import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
-import { Reveal } from "@/components/MotionPrimitives";
 
 interface HeroProps {
   onOpenCvModal: () => void;
@@ -29,35 +28,36 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
       className="relative pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 border-b border-rule-200 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Availability Line */}
-        <Reveal variant="fade-up" delay={0}>
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8 mb-8 sm:mb-12 border-b border-rule-200">
-            <div className="inline-flex items-center gap-2.5 text-xs font-medium text-ink-700">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
-              </span>
-              <span>Terbuka untuk Magang UI/UX Design</span>
-            </div>
-            <span className="text-xs font-mono text-ink-500 hidden sm:inline">
-              Sidoarjo / Surabaya, Indonesia
+        {/* Top Availability Line (#8 Load-in Sequence Step 1) */}
+        <div
+          className="load-seq flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8 mb-8 sm:mb-12 border-b border-rule-200"
+          style={{ animationDelay: "0ms" }}
+        >
+          <div className="inline-flex items-center gap-2.5 text-xs font-medium text-ink-700">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
             </span>
+            <span>Terbuka untuk Magang UI/UX Design</span>
           </div>
-        </Reveal>
+          <span className="text-xs font-mono text-ink-500 hidden sm:inline">
+            Sidoarjo / Surabaya, Indonesia
+          </span>
+        </div>
 
         {/* Main Editorial Headline */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-8">
-            <Reveal variant="fade-up" delay={60}>
+            <div className="load-seq" style={{ animationDelay: "70ms" }}>
               <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-studio-600 font-semibold mb-3 sm:mb-4">
                 Portofolio UI/UX Design
               </p>
               <h1 className="text-[2.45rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem] font-extrabold text-ink-900 tracking-[-0.03em] mb-5">
                 Halo, saya Muhammad<span className="text-studio-600">.</span>
               </h1>
-            </Reveal>
+            </div>
 
-            <Reveal variant="fade-up" delay={120}>
+            <div className="load-seq" style={{ animationDelay: "140ms" }}>
               <p className="text-base sm:text-xl font-semibold text-ink-900 mb-4 leading-snug">
                 Mahasiswa Sistem Informasi{" "}
                 <span className="text-ink-400 font-normal mx-1">·</span>{" "}
@@ -74,10 +74,10 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                 , alur pengguna, wireframe, dan prototipe interaktif di Figma, dengan
                 dukungan implementasi front-end serta analitik pemasaran digital.
               </p>
-            </Reveal>
+            </div>
 
             {/* Primary Actions */}
-            <Reveal variant="fade-up" delay={180}>
+            <div className="load-seq" style={{ animationDelay: "210ms" }}>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <a
                   href="#proyek"
@@ -109,12 +109,12 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                   </a>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
 
-          {/* Right Column: Editorial Fact Sheet + Social Row */}
+          {/* Right Column: Editorial Fact Sheet + Social Row (#8 Sequence + #5 Dashboard Rise) */}
           <div className="lg:col-span-4">
-            <Reveal variant="fade-up" delay={220}>
+            <div className="dashboard-rise" style={{ animationDelay: "260ms" }}>
               <div className="rounded-2xl bg-white border border-rule-200 p-5 sm:p-6 shadow-editorial">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-ink-500 pb-3 mb-4 border-b border-rule-200 flex items-center justify-between">
                   <span>Ringkasan Profil</span>
@@ -198,7 +198,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                   </div>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
 

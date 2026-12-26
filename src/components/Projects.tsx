@@ -16,6 +16,7 @@ import { GitHubIcon } from "@/components/Icons";
 import { projectsData, ProjectItem, ProjectScreenshot } from "@/data/projects";
 import {
   CountUpNumber,
+  GrowBar,
   Reveal,
   ShimmerImage,
   SlidingTabOption,
@@ -244,16 +245,16 @@ export default function Projects() {
             <Reveal key={project.id} variant="fade-up" delay={idx * 60}>
               <article className="group rounded-2xl bg-white border border-rule-200 hover:border-rule-300 shadow-editorial hover:shadow-editorial-hover p-5 sm:p-7 lg:p-8 spring-card">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                  {/* Visual Preview */}
-                  <div className="lg:col-span-6">
+                  {/* Visual Preview (#4 Split Screen Slide-in) */}
+                  <Reveal variant="split-left" delay={60} className="lg:col-span-6">
                     <ProjectMedia
                       project={project}
                       onOpenLightbox={(proj, i) => setLightbox({ project: proj, index: i })}
                     />
-                  </div>
+                  </Reveal>
 
-                  {/* Case Study Details */}
-                  <div className="lg:col-span-6 flex flex-col justify-between">
+                  {/* Case Study Details (#4 Split Screen Slide-in) */}
+                  <Reveal variant="split-right" delay={120} className="lg:col-span-6 flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span className="text-xs font-mono font-semibold text-studio-600">
@@ -281,24 +282,44 @@ export default function Projects() {
                         {project.summary}
                       </p>
 
-                      {/* Verified Metrics (PlusFood) */}
+                      {/* Verified Metrics (PlusFood) with #11 Chart Grow */}
                       {project.metrics && project.metrics.length > 0 && (
                         <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-paper-50 border border-rule-200 mb-5">
-                          {project.metrics.map((metric) => (
-                            <div key={metric.label} className="text-center px-1">
-                              <div className="text-sm sm:text-base font-extrabold text-ink-900">
-                                <CountUpNumber
-                                  end={metric.value}
-                                  decimals={metric.decimals ?? 0}
-                                  prefix={metric.prefix}
-                                  suffix={metric.suffix}
-                                />
+                          {project.metrics.map((metric, mIdx) => {
+                            const barPercent =
+                              metric.suffix === "%"
+                                ? metric.value
+                                : metric.suffix?.includes("/ 7")
+                                ? (metric.value / 7) * 100
+                                : null;
+                            return (
+                              <div key={metric.label} className="text-center px-1 flex flex-col justify-between">
+                                <div>
+                                  <div className="text-sm sm:text-base font-extrabold text-ink-900">
+                                    <CountUpNumber
+                                      end={metric.value}
+                                      decimals={metric.decimals ?? 0}
+                                      prefix={metric.prefix}
+                                      suffix={metric.suffix}
+                                    />
+                                  </div>
+                                  <div className="text-[10px] sm:text-[11px] text-ink-500 leading-tight mt-0.5">
+                                    {metric.label}
+                                  </div>
+                                </div>
+                                {barPercent !== null && (
+                                  <div className="mt-2">
+                                    <GrowBar
+                                      percent={barPercent}
+                                      delay={mIdx * 90}
+                                      heightClassName="h-1"
+                                      barClassName="bg-studio-600"
+                                    />
+                                  </div>
+                                )}
                               </div>
-                              <div className="text-[10px] sm:text-[11px] text-ink-500 leading-tight mt-0.5">
-                                {metric.label}
-                              </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       )}
 
@@ -355,7 +376,7 @@ export default function Projects() {
                         </a>
                       )}
                     </div>
-                  </div>
+                  </Reveal>
                 </div>
               </article>
             </Reveal>

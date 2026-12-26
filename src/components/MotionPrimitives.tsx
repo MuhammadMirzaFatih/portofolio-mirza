@@ -21,7 +21,14 @@ export function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-type RevealVariant = "fade-up" | "slide-left" | "slide-right" | "scale-in";
+type RevealVariant =
+  | "fade-up"
+  | "slide-left"
+  | "slide-right"
+  | "split-left"
+  | "split-right"
+  | "bento"
+  | "scale-in";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -72,6 +79,9 @@ export function Reveal({
     "fade-up": "opacity-0 translate-y-4",
     "slide-left": "opacity-0 -translate-x-4",
     "slide-right": "opacity-0 translate-x-4",
+    "split-left": "opacity-0 translate-y-4 md:translate-y-0 md:-translate-x-5",
+    "split-right": "opacity-0 translate-y-4 md:translate-y-0 md:translate-x-5",
+    "bento": "opacity-0 translate-y-3 scale-[0.98]",
     "scale-in": "opacity-0 scale-[0.98]",
   };
 
@@ -351,6 +361,87 @@ export function useFlipGrid(triggerKey: string) {
   }, [triggerKey, reducedMotion]);
 
   return { registerItem, capturePositions };
+}
+
+interface GrowBarProps {
+  percent: number;
+  beforePercent?: number;
+  delay?: number;
+  barClassName?: string;
+  trackClassName?: string;
+  heightClassName?: string;
+}
+
+/**
+ * #11 Chart Grow: Animates a progress/metric bar width from 0 to target percent on scroll reveal.
+ */
+export function GrowBar({
+  percent,
+  beforePercent,
+  delay = 100,
+  barClassName = "bg-studio-600",
+  trackClassName = "bg-paper-100 border border-rule-200",
+  heightClassName = "h-2",
+}: GrowBarProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setActive(true);
+      return;
+    }
+
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  const clamped = Math.max(0, Math.min(100, percent));
+  const clampedBefore =
+    typeof beforePercent === "number"
+      ? Math.max(0, Math.min(100, beforePercent))
+      : undefined;
+
+  return (
+    <div
+      ref={ref}
+      className={`relative w-full rounded-full overflow-hidden ${trackClassName} ${heightClassName}`}
+      aria-hidden="true"
+    >
+      {typeof clampedBefore === "number" && (
+        <div
+          style={{
+            width: active || reducedMotion ? `${clampedBefore}%` : "0%",
+            transitionDelay: active && !reducedMotion ? `${delay}ms` : "0ms",
+            transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="absolute inset-y-0 left-0 bg-ink-400/30 rounded-full transition-[width] duration-700"
+        />
+      )}
+      <div
+        style={{
+          width: active || reducedMotion ? `${clamped}%` : "0%",
+          transitionDelay: active && !reducedMotion ? `${delay + 60}ms` : "0ms",
+          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+        className={`relative h-full rounded-full transition-[width] duration-[850ms] ${barClassName}`}
+      />
+    </div>
+  );
 }
 
 /**
